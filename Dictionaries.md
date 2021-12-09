@@ -1,4 +1,4 @@
-DarkMatters uses a system of dictionaries to keep track of all the various physical properties needed to compute multi-frequency dark matter emissions. Below we will review each dictionary and what properties can be set.
+DarkMatters uses a system of dictionaries to keep track of all the various physical properties needed to compute multi-frequency dark matter emissions. Below we will review each dictionary and what properties can be set. Each of the discussed properties is a key of its respective dictionary.
 
 # haloData
 This stores information on the dark matter density profile. Note that virial properties use the full definition of the contrast parameter.
