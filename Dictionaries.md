@@ -6,19 +6,30 @@ This stores information on the dark matter density profile. Note that virial pro
 ## haloName
 The label that will be applied to output files
 
+
 ## haloProfile
 
-| haloProfile     | Description | Special properties |
-| ----------- | ----------- | ----------- |
-| 'nfw' | Navarro-Frenk-White | |
-| 'burkert' | Burkert's profile | |
-| 'isothermal' | The isothermal sphere | | 
-| 'gnfw' | Generalised NFW | haloIndex | 
-| 'einasto' | Einasto's profile | haloIndex |
-| 'cgnfw' | A cored gNFW profile | haloIndex, haloCoreScale |
+| haloProfile     | Description | Special properties | Formula |
+| ----------- | ----------- | ----------- | ----------- |
+| 'nfw' | Navarro-Frenk-White | | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-1</sup>(1+r/r<sub>s</sub>)<sup>-2</sup> |
+| 'burkert' | Burkert's profile | | &rho;(r) = &rho;<sub>s</sub>(1+r/r<sub>s</sub>)<sup>-1</sup>(1+(r/r<sub>s</sub>)<sup>2</sup>)<sup>-1</sup> |
+| 'isothermal' | The isothermal sphere | | &rho;(r) = &rho;<sub>s</sub>(1+(r/r<sub>s</sub>)<sup>2</sup>)<sup>-1</sup> |
+| 'gnfw' | Generalised NFW | haloIndex | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
+| 'einasto' | Einasto's profile | haloIndex | &rho;(r) = &rho;<sub>s</sub> e<sup>(-2/&alpha;((r/r<sub>s</sub>)<sup>&alpha;</sup>-1)) |
+| 'cgnfw' | A cored gNFW profile | haloIndex, haloCoreScale | &rho;(r) = &rho;<sub>s</sub>((r+r<sub>c</sub>)/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
+
+
 
 ### Required parameters
-All halo profiles require some information. haloNorm/haloNormRelative and haloScale are sufficient to define the whole profile. Otherwise you can supply only haloMvir or haloRvir, and haloScale.  
+All halo profiles require some information. haloNorm/haloNormRelative and haloScale are sufficient to define the whole profile. Otherwise you can supply only haloMvir or haloRvir, and haloScale. 
+
+| Property | Symbol|
+| ----------- | ----------- |
+| haloNorm | &rho;<sub>s</sub> |
+| haloScale | r<sub>s</sub> |
+| haloIndex | &alpha; (Einasto) |
+| haloIndex | &gamma; (gNFW) |
+| haloCoreScale | r<sub>c</sub> |
 
 ## haloNorm and haloNormRelative
 Density profile normalisation. haloNorm has units of mass distance<sup>-3</sup>, whereas haloNormRelative is just haloNorm divided by the critical density. 
