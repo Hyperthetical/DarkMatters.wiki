@@ -4,7 +4,7 @@ DarkMatters uses a system of dictionaries to keep track of all the various physi
 
 This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
 
-# # partModel
+## partModel
 this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use PPPCB4DM:
 
 | partModel     | Description |
