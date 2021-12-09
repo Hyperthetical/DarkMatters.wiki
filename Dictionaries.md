@@ -3,7 +3,7 @@ DarkMatters uses a system of dictionaries to keep track of all the various physi
 # haloData
 This stores information on the dark matter density profile. Note that virial properties use the full definition of the contrast parameter.
 
-## name
+## haloName
 The label that will be applied to output files
 
 ## haloProfile
