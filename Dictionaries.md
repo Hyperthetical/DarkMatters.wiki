@@ -54,7 +54,7 @@ This dictionary stores the ambient gas density properties for your target halo.
 This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
 
 | gasProfile     | Description | Required properties |
-| ----------- | ----------- |
+| ----------- | ----------- | ----------- |
 | 'flat' | Flat profile | gasNorm |
 | 'powerlaw' | Power-law profile | gasNorm, gasIndex, gasScale |
 | 'beta' | A beta profile | gasNorm, gasIndex, gasScale |
@@ -71,5 +71,144 @@ These are characteristic scales for the gas density profile. They have units of 
 ## gasIndex and gasIndex2
 These are the exponents on the gas density profile. gasIndex2 is only used for the 'doublebeta' profile.
 
+#magData
+This dictionary stores the magnetic field information for your target halo.
 
+## magProfile
+This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
+
+| magProfile     | Description | Required properties |
+| ----------- | ----------- | ----------- |
+| 'flat' | Flat profile | magNorm |
+| 'powerlaw' | Power-law profile | magNorm, magIndex, magScale |
+| 'beta' | A beta profile | magNorm, magIndex, magScale |
+| 'doublebeta' | A double-beta profile | magNorm, magIndex, magScale, magNorm2, magIndex2, magScale2 |
+| 'exp' | Exponential profile | magNorm, magScale |
+| 'm31' | Similar to M31's field | magNorm, magScale |
+
+
+## magNorm and magNorm2
+These are the normalisation constants for your magnetic field profile. They have units of gauss or tesla. magNorm2 is only used for the 'doublebeta' profile.
+
+## magScale and magScale2
+These are characteristic scales for the magnetic field profile. They have units of distance. magScale2 is only used for the 'doublebeta' profile.
+
+## magIndex and magIndex2
+These are the exponents on the magnetic field profile. magIndex2 is only used for the 'doublebeta' profile.
+
+# haloData
+This stores information on the dark matter density profile. Note that virial properties use the full definition of the contrast parameter.
+
+## name
+The label that will be applied to output files
+
+## haloProfile
+
+| haloProfile     | Description | Special properties |
+| ----------- | ----------- | ----------- |
+| 'nfw' | Navarro-Frenk-White | |
+| 'burkert' | Burkert's profile | |
+| 'isothermal' | The isothermal sphere | | 
+| 'gnfw' | Generalised NFW | haloIndex | 
+| 'einasto' | Einasto's profile | haloIndex |
+| 'cgnfw' | A cored gNFW profile | haloIndex, haloCoreScale |
+
+### Required parameters
+All halo profiles require some information. haloNorm/haloNormRelative and haloScale are sufficient to define the whole profile. Otherwise you can supply only haloMvir or haloRvir, and haloScale.  
+
+## haloNorm and haloNormRelative
+Density profile normalisation. haloNorm has units of mass distance<sup>-3</sup>, whereas haloNormRelative is just haloNorm divided by the critical density. 
+
+## haloScale
+The characteristic length scale for the profile. This has units of distance.
+
+## haloIndex
+This parameter acts like gnfw index or the Einasto alpha parameter (depends on haloProfile choice).
+
+## haloCoreScale
+This is currently only used to specify the size of the core in the cgnfw profile. This has units of distance.
+
+## haloRvir
+This is the virial radius of the halo, it has units of distance.
+
+## haloMvir
+The virial mass of the halo, units of mass.
+
+## haloCvir
+Virial concentration. The ratio of haloRvir and haloScale.
+
+## haloWeights
+This decides how average magnetic field and gas density are determined. It can take options 'flat' or 'rho'. 'flat' means averages are unweighted. 'rho', on the other hand, uses the halo density profile to weight the average. 
+
+## haloZ
+The redshift, if unspecified is set to 0
+
+## haloDistance
+The luminosity distance to the halo, units of distance. If unspecified will be computed from haloZ. You **must** specify either haloZ or haloDistance.
+
+#calcData
+The data that specifies how you want your calculations done
+
+## calcMode
+This specifies your final output calculated quantity, options are
+
+| calcMode     | Description | Needed values |
+| ----------- | ----------- | ----------- | 
+| flux | Integrated flux | calcRmax |
+| sb | Surface brightness | |
+| jflux | Flux from a J/D-factor | haloJFactor or haloDFactor |
+
+## freqMode
+The kind of output you want in terms of spectral bands
+
+| freqMode     | Description |
+| ----------- | ----------- |  
+| radio | Synchrotron only | 
+| sgamma | Secondary gamma-ray emission (from electrons) | 
+| pgamma | Primary gamma-rays only | 
+| gamma | Both sgamma and pgamma |
+| all | Uses radio, sgamma, and pgamma |
+| neutrinos_x | Neutrinos, x can be 'mu', 'e', or 'tau' |
+
+## mWIMP
+This is the set of masses you want your calculations done for. This can be specified as an array/list. The units are energy.
+
+## electronMode
+How electron equilibrium distributions are found. Either 'c' or 'python'. Note that the python mode is very slow currently, use c. 
+
+## electronExecFile
+The path to the c executable when using electronMode = 'c'. 
+
+## fSampleNum
+The number of frequencies you want your results calculated at
+
+## fSampleLimits
+The maximum and minimum frequencies for your calculation. Specified as a two-element list/array.
+
+## fSampleSpacing
+Whether frequencies are chosen with logarithmic or linear sampling. Options are 'lin' and 'log'. The default is 'log'.
+
+## fSampleValues
+Manually specify the frequencies to be used for the calculations in the form of an array/list. 
+
+## eSampleNum
+The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 71.
+
+## log10ESampleMinFactor
+This sets the minimum sampled energy for the yield spectra from WIMP annihilation/decay. The value is WIMP mass multiplied by 10<sup>log10ESampleMinFactor</sup>. The default is -9.
+
+## calcRmax
+The maximum radius for flux integration when using calcMode = 'flux'. Units of distance.
+
+## calcAngMax
+The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle. You can only specify **either** calcAngMax **or** calcRmax.
+
+## rSampleNum
+The number of radial samples used in the calculations. The default is 61. Be careful about reducing this.
+
+## rGreenSampleNum
+The number of radial samples used in the Green's function calculations. The default is 121. Be careful about reducing this.
+
+## log10RSampleMinFactor
+This sets the minimum sampled radius for all calculations. The value is haloScale multiplied by 10<sup>log10RSampleMinFactor</sup>. The default is -5.
 
