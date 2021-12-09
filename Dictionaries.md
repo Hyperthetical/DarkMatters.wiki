@@ -50,6 +50,12 @@ The redshift, if unspecified is set to 0
 ## haloDistance
 The luminosity distance to the halo, units of distance. If unspecified will be computed from haloZ. You **must** specify either haloZ or haloDistance.
 
+## haloJFactor
+The so-called 'J-factor', units of energy<sup>2</sup> distance<sup>-5</sup>.
+
+## haloDFactor
+The so-called 'D-factor', units of energy distance<sup>-2</sup>.
+
 ***
 
 # gasData
