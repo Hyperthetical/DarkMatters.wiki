@@ -138,7 +138,7 @@ This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1
 This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
 
 ## partModel
-this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use PPPCB4DM:
+this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html):
 
 | partModel     | Description |
 | ----------- | ----------- |
