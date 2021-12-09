@@ -138,7 +138,7 @@ This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1
 This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
 
 ## partModel
-this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html):
+This is a label for the WIMP annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html):
 
 | partModel     | Description |
 | ----------- | ----------- |
@@ -154,7 +154,9 @@ this is label for annihilation/decay products model. It is used to access stored
 | 'zz'     | Z bosons  |
 
 
-For other models the file name is structured as follows: 'partModel_AtProduction_x.dat', where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau'. For instance, if I have a file called 'dark_custard_AtProduction_positrons.dat' this corresponds to partModel = 'dark_custard' and the file contains the positron yields from annihilation/decay. Note that the code assumes the input files are for annihilation and uses half the WIMP mass to get the yields for decay from the same tables.
+For custom models the file name is structured as follows: 'partModel_AtProduction_x.dat', where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau'. 
+
+For instance, if I have a file called 'dark_custard_AtProduction_positrons.dat' this corresponds to partModel = 'dark_custard' and the file contains the positron yields from annihilation/decay. Note that the code assumes the input files are for annihilation and uses half the WIMP mass to get the yields for decay from the same tables. The format for these files is discussed in [Particle yield files](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-yields)
 
 ## emModel
 This signals to the code whether you want annihilation or decay. If unset, the code assumes annihilation. The two possible values are 'annihilation' and 'decay'.
