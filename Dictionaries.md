@@ -4,7 +4,8 @@ DarkMatters uses a system of dictionaries to keep track of all the various physi
 
 This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
 
-partModel: this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use PPPCB4DM bb,tautau,tt,mumu,ee,hh,zz,ww,qq,gamma. 
+# # partModel
+this is label for annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use PPPCB4DM:
 
 | partModel     | Description |
 | ----------- | ----------- |
@@ -13,11 +14,11 @@ partModel: this is label for annihilation/decay products model. It is used to ac
 | 'tt'    | Top quarks   |
 | 'ee'     | Electrons  |
 | 'mumu'     | Muons  |
-| 'tautau'   | \\( \tau \\) leptons        |
+| 'tautau'   | Tau leptons        |
 | 'gamma'     | Photons  |
 | 'hh'     | Higgs bosons  |
 | 'ww'     | W bosons  |
 | 'zz'     | Z bosons  |
 
 
-For other models the file name is structured as follows: partModel_AtProduction_x.dat, where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau'.
+For other models the file name is structured as follows: 'partModel_AtProduction_x.dat', where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau'. For instance, if I have a file called 'dark_custard_AtProduction_positrons.dat' this corresponds to partModel = 'dark_custard' and the file contains the positron yields from annihilation/decay. Note that the code assumes the input files are for annihilation and uses half the WIMP mass to get the yields for decay from the same tables.
