@@ -45,5 +45,31 @@ This is a unitful quantity (units of distance), that specifies the minimum coher
 This is the index of the magnetic field power-spectrum. The default value is 5/3. 
 
 ## diffConstant
-This is the diffusion constant, it has units of distance<sup>2</sup>
+This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1</sup>. The default value is 3e28 cm<sup>2</sup> s<sup>-1</sup>
+
+# gasData
+This dictionary stores the ambient gas density properties for your target halo. 
+
+## gasProfile
+This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
+
+| gasProfile     | Description | Required properties |
+| ----------- | ----------- |
+| 'flat' | Flat profile | gasNorm |
+| 'powerlaw' | Power-law profile | gasNorm, gasIndex, gasScale |
+| 'beta' | A beta profile | gasNorm, gasIndex, gasScale |
+| 'doublebeta' | A double-beta profile | gasNorm, gasIndex, gasScale, gasNorm2, gasIndex2, gasScale2 |
+| 'exp' | Exponential profile | gasNorm, gasScale |
+
+
+## gasNorm and gasNorm2
+These are the normalisation constants for your gas density profile. They have units of distance<sup>-3</sup>. gasNorm2 is only used for the 'doublebeta' profile.
+
+## gasScale and gasScale2
+These are characteristic scales for the gas density profile. They have units of distance. gasScale2 is only used for the 'doublebeta' profile.
+
+## gasIndex and gasIndex2
+These are the exponents on the gas density profile. gasIndex2 is only used for the 'doublebeta' profile.
+
+
 
