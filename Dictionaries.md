@@ -153,10 +153,7 @@ This is a label for the WIMP annihilation/decay products model. It is used to ac
 | 'ww'     | W bosons  |
 | 'zz'     | Z bosons  |
 
-
-For custom models the file name is structured as follows: 'partModel_AtProduction_x.dat', where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau'. 
-
-For instance, if I have a file called 'dark_custard_AtProduction_positrons.dat' this corresponds to partModel = 'dark_custard' and the file contains the positron yields from annihilation/decay. Note that the code assumes the input files are for annihilation and uses half the WIMP mass to get the yields for decay from the same tables. The format for these files is discussed in [Particle yield spectra](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-yield-spectra)
+More details are discussed in [Particle yield spectra](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-yield-spectra)
 
 ## emModel
 This signals to the code whether you want annihilation or decay. If unset, the code assumes annihilation. The two possible values are 'annihilation' and 'decay'.
