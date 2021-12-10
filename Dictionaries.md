@@ -75,14 +75,23 @@ This dictionary stores the ambient gas density properties for your target halo.
 ## gasProfile
 This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
 
-| gasProfile     | Description | Required properties |
-| ----------- | ----------- | ----------- |
-| 'flat' | Flat profile | gasNorm |
-| 'powerlaw' | Power-law profile | gasNorm, gasIndex, gasScale |
-| 'beta' | A beta profile | gasNorm, gasIndex, gasScale |
-| 'doublebeta' | A double-beta profile | gasNorm, gasIndex, gasScale, gasNorm2, gasIndex2, gasScale2 |
-| 'exp' | Exponential profile | gasNorm, gasScale |
+| gasProfile     | Description | Required properties | Formula |
+| ----------- | ----------- | ----------- | ------- |
+| 'flat' | Flat profile | gasNorm | n<sub>e</sub>(r) = n<sub>0</sub> |
+| 'powerlaw' | Power-law profile | gasNorm, gasIndex, gasScale | n<sub>e</sub>(r) = n<sub>0</sub> (r/r<sub>e</sub>)<sup>q<sub>e</sub></sup> |
+| 'beta' | A beta profile | gasNorm, gasIndex, gasScale | n<sub>e</sub>(r) = n<sub>0</sub> (1+ (r/r<sub>e</sub>)<sup>2</sup>)<sup>3&beta;<sub>e</sub></sup> |
+| 'doublebeta' | A double-beta profile | gasNorm, gasIndex, gasScale, gasNorm2, gasIndex2, gasScale2 | n<sub>e</sub>(r) = n<sub>0</sub> (1+ (r/r<sub>e</sub>)<sup>2</sup>)<sup>3&beta;<sub>e</sub></sup> + n<sub>0,2</sub> (1+ (r/r<sub>e,2</sub>)<sup>2</sup>)<sup>3&beta;<sub>e,2</sub></sup> |
+| 'exp' | Exponential profile | gasNorm, gasScale | n<sub>e</sub>(r) = n<sub>0</sub> e<sup>-r/r<sub>e</sub></sup> | 
 
+| Property | Symbol|
+| ----------- | ----------- |
+| gasNorm | n<sub>0</sub> |
+| gasNorm2 | n<sub>0,2</sub> (double-beta)|
+| gasScale | r<sub>e</sub> |
+| gasScale2 | r<sub>e,2</sub> (double-beta) |
+| gasIndex | q<sub>e</sub> (power-law) |
+| gasIndex | &beta;<sub>e</sub> (beta) |
+| gasIndex2 | &beta;<sub>e,2</sub> (double-beta) |
 
 ## gasNorm and gasNorm2
 These are the normalisation constants for your gas density profile. They have units of distance<sup>-3</sup>. gasNorm2 is only used for the 'doublebeta' profile.
@@ -101,15 +110,24 @@ This dictionary stores the magnetic field information for your target halo.
 ## magProfile
 This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
 
-| magProfile     | Description | Required properties |
-| ----------- | ----------- | ----------- |
-| 'flat' | Flat profile | magNorm |
-| 'powerlaw' | Power-law profile | magNorm, magIndex, magScale |
-| 'beta' | A beta profile | magNorm, magIndex, magScale |
-| 'doublebeta' | A double-beta profile | magNorm, magIndex, magScale, magNorm2, magIndex2, magScale2 |
-| 'exp' | Exponential profile | magNorm, magScale |
-| 'm31' | Similar to M31's field | magNorm, magScale |
+| magProfile     | Description | Required properties | Formula |
+| ----------- | ----------- | ----------- | ----------- |
+| 'flat' | Flat profile | magNorm | B(r) = B<sub>0</sub> |
+| 'powerlaw' | Power-law profile | magNorm, magIndex, magScale | B<sub>e</sub>(r) = B<sub>0</sub> (r/r<sub>b</sub>)<sup>q<sub>b</sub></sup> |
+| 'beta' | A beta profile | magNorm, magIndex, magScale |  B(r) = B<sub>0</sub> (1+ (r/r<sub>b</sub>)<sup>2</sup>)<sup>3&beta;<sub>b</sub></sup> |
+| 'doublebeta' | A double-beta profile | magNorm, magIndex, magScale, magNorm2, magIndex2, magScale2 | B(r) = B<sub>0</sub> (1+ (r/r<sub>b</sub>)<sup>2</sup>)<sup>3&beta;<sub>b</sub></sup> + B<sub>0,2</sub> (1+ (r/r<sub>b,2</sub>)<sup>2</sup>)<sup>3&beta;<sub>b,2</sub></sup> |
+| 'exp' | Exponential profile | magNorm, magScale | B(r) = B<sub>0</sub> e<sup>-r/r<sub>b</sub></sup> | 
+| 'm31' | Similar to M31's field | magNorm, magScale | B(r) = (B<sub>0</sub>/(1 &mu;G) * r<sub>b</sub>/(1 kpc) + 63)/(r<sub>s</sub> + r) &mu;G | 
 
+| Property | Symbol|
+| ----------- | ----------- |
+| magNorm | B<sub>0</sub> |
+| magNorm2 | B<sub>0,2</sub> (double-beta)|
+| magScale | r<sub>b</sub> |
+| magScale2 | r<sub>b,2</sub> (double-beta) |
+| magIndex | q<sub>b</sub> (power-law) |
+| magIndex | &beta;<sub>b</sub> (beta) |
+| magIndex2 | &beta;<sub>b,2</sub> (double-beta) |
 
 ## magNorm and magNorm2
 These are the normalisation constants for your magnetic field profile. They have units of gauss or tesla. magNorm2 is only used for the 'doublebeta' profile.
