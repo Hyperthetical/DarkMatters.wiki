@@ -244,7 +244,7 @@ The number of energies you want for the yield spectra from WIMP annihilation/dec
 This sets the minimum sampled energy for the yield spectra from WIMP annihilation/decay. The value is WIMP mass multiplied by 10<sup>log10ESampleMinFactor</sup>. The default is -9.
 
 ## calcRmax
-The maximum radius for flux integration when using calcMode = 'flux'. Units of distance.
+The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
 ## calcAngMax
 The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle. You can only specify **either** calcAngMax **or** calcRmax.
