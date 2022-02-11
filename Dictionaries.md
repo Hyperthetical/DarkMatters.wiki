@@ -52,7 +52,7 @@ The virial mass of the halo, units of mass.
 ## haloCvir
 Virial concentration. This is defined 
 c<sub>vir</sub> = r<sub>vir</sub>/r<sub>-2</sub>
-where r<sub>-2</sub> is where the logarithmic slope of the density profile is equal to -2. For Burkert halos r<sub>-2</sub> = 1.52 r<sub>s</sub> and for generalised NFW cases r<sub>-2</sub> = (2-&alpha;) r<sub>s</sub>. Note that these relationships are assumed in the code, so be careful if you source data from a paper that defines 
+where r<sub>-2</sub> is where the logarithmic slope of the density profile is equal to -2. For Burkert halos r<sub>-2</sub> = 1.52 r<sub>s</sub> and for generalised NFW cases r<sub>-2</sub> = (2-&gamma;) r<sub>s</sub>. Note that these relationships are assumed in the code, so be careful if you source data from a paper that defines 
 c<sub>vir</sub> = r<sub>vir</sub>/r<sub>s</sub>
 
 ## haloWeights
