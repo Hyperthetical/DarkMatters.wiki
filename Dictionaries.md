@@ -50,7 +50,10 @@ This is the virial radius of the halo, it has units of distance.
 The virial mass of the halo, units of mass.
 
 ## haloCvir
-Virial concentration. The ratio of haloRvir and haloScale.
+Virial concentration. This is defined 
+c<sub>vir</sub> = r<sub>vir</sub>/r<sub>-2</sub>
+where r<sub>-2</sub> is where the logarithmic slope of the density profile is equal to -2. For Burkert halos r<sub>-2</sub> = 1.52 r<sub>s</sub> and for generalised NFW cases r<sub>-2</sub> = (2-&alpha;) r<sub>s</sub>. Note that these relationships are assumed in the code, so be careful if you source data from a paper that defines 
+c<sub>vir</sub> = r<sub>vir</sub>/r<sub>s</sub>
 
 ## haloWeights
 This decides how average magnetic field and gas density are determined. It can take options 'flat' or 'rho'. 'flat' means averages are unweighted. 'rho', on the other hand, uses the halo density profile to weight the average. 
