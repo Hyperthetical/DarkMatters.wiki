@@ -250,7 +250,7 @@ This sets the minimum sampled energy for the yield spectra from WIMP annihilatio
 The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
 ## calcAngMax
-The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle. You can only specify **either** calcAngMax **or** calcRmax.
+The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngMax **or** calcRmax.
 
 ## rSampleNum
 The number of radial samples used in the calculations. The default is 61. Be careful about reducing this.
