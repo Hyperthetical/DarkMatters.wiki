@@ -27,3 +27,13 @@ This is **None** unless your freqMode was one of: sgamma, gamma, all. It takes t
 ## radioEmData
 
 This is **None** unless your freqMode was one of: radio, all. It takes the form of 2-dimensional array, one axis being frequency and the other radius. Units of GeV cm<sup>-3</sup>.
+
+# Storing and loading results
+You can store calculations in files and re-load them for later use.
+
+## Storing results
+You can store results via the method output.makeOutput(calcData,haloData,partData,magData,gasData,diffData,cosmoData,outMode="yaml",fName=None,emOnly=False)
+Such output will be assigned a name based on the calculation parameters.
+
+## Loading results
+To load output simply use the input.readDMOutput(fName) method, where fName is the file path you wish to load
