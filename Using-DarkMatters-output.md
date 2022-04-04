@@ -1,3 +1,4 @@
+# Output data structure
 All output is stored in calcData['results']. Several things can be found here:
 
 |Property | Description |
