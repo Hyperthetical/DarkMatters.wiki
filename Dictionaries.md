@@ -223,13 +223,13 @@ The kind of output you want in terms of spectral bands
 This is the set of masses you want your calculations done for. This can be specified as an array/list. The units are energy.
 
 ## electronMode
-How electron equilibrium distributions are found. Either 'c' or 'python'. Note that the python mode is very slow currently, use c. 
+How electron equilibrium distributions are found. Either 'green-c' or 'green-python'. Note that the python mode is very slow currently, use c. 
 
 ## electronExecFile
-The path to the c executable when using electronMode = 'c'. 
+The path to the c executable when using electronMode = 'green-c'. 
 
 ## numThreads
-Integer number of threads used for parallel computing used when electronMode = 'c'. Default is 1.
+Integer number of threads used for parallel computing used when electronMode = 'green-c'. Default is 4.
 
 ## fSampleNum
 The number of frequencies you want your results calculated at
