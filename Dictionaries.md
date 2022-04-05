@@ -228,7 +228,7 @@ How electron equilibrium distributions are found. Either 'c' or 'python'. Note t
 ## electronExecFile
 The path to the c executable when using electronMode = 'c'. 
 
-##numThreads
+## numThreads
 Integer number of threads used for parallel computing used when electronMode = 'c'. Default is 1.
 
 ## fSampleNum
