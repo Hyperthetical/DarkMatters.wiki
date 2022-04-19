@@ -223,7 +223,7 @@ The kind of output you want in terms of spectral bands
 This is the set of masses you want your calculations done for. This can be specified as an array/list. The units are energy.
 
 ## electronMode
-How electron equilibrium distributions are found. Either 'green-c' or 'green-python'. Note that the python mode is very slow currently, use c. 
+How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolsen solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
 
 ## electronExecFile
 The path to the c executable when using electronMode = 'green-c'. 
@@ -248,6 +248,9 @@ The number of energies you want for the yield spectra from WIMP annihilation/dec
 
 ## log10ESampleMinFactor
 This sets the minimum sampled energy for the yield spectra from WIMP annihilation/decay. The value is WIMP mass multiplied by 10<sup>log10ESampleMinFactor</sup>. The default is -9.
+
+## eSampleMin
+The minimum sampled energy. For Crank-Nicolson solvers I recommend 10<sup>-3</sup> GeV. If set, this takes precedence over log10ESampleMinFactor.
 
 ## calcRmax
 The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
