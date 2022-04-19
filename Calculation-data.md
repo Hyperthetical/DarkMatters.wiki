@@ -1,3 +1,5 @@
+Here we will list all the possible parameters of the calcData dictionary.
+
 # calcData parameters
 First we will specify the general parameters and then use sub-sections for parameters that apply only to certain calculation methods.
 
