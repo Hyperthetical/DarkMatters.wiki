@@ -1,0 +1,28 @@
+
+# partData 
+
+This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
+
+## partModel
+This is a label for the WIMP annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html):
+
+| partModel     | Description |
+| ----------- | ----------- |
+| 'qq'     | All quarks  |
+| 'bb'      | Bottom quarks       |
+| 'tt'    | Top quarks   |
+| 'ee'     | Electrons  |
+| 'mumu'     | Muons  |
+| 'tautau'   | Tau leptons        |
+| 'gamma'     | Photons  |
+| 'hh'     | Higgs bosons  |
+| 'ww'     | W bosons  |
+| 'zz'     | Z bosons  |
+
+More details are discussed in [Particle yield spectra](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-yield-spectra)
+
+## emModel
+This signals to the code whether you want annihilation or decay. If unset, the code assumes annihilation. The two possible values are 'annihilation' and 'decay'.
+
+## spectrumDirectory
+This can be used to point to a folder other than dark_matters/particle_physics for annihilation/decay yield spectra. If unspecified the default is 'dark_matters/particle_physics' directory.
