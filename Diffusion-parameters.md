@@ -1,3 +1,21 @@
+# Diffusion function
+D(E,r) = D<sub>0</sub> (E/1 GeV)<sup>2-&delta;</sup> (B(r)/1 &mu;G)<sup>&delta;-2</sup> (l<sub>c</sub>/1 kpc)<sup>&delta; -1</sup>
+
+| Property | Symbol|
+| ----------- | ----------- |
+| diffConstant | D<sub>0</sub> |
+| diffIndex | &delta; |
+| coherenceScale | l<sub>c</sub> |
+
+# Loss function
+b(E,r) = b<sub>IC</sub> (E/1 GeV)<sup>2</sup> + b<sub>sync</sub> (E/1 GeV)<sup>2</sup> (B(r)/1 &mu;G)<sup>2</sup> + b<sub>Coulomb</sub> (n<sub>e</sub>(r)/1 cm<sup>-3</sup>) (1+ln(E/n<sub>e</sub>(r) (1 cm<sup>-3</sup>/1 GeV))/75) + b<sub>brem</sub> n<sub>e</sub>(r) E
+
+| Coefficient | Value (GeV s<sup>-1/sup>)|
+| b<sub>IC</sub> (ISRF = False) | 0.25 x 10<sup>-16</sup> (1+z)<sup>4</sup> |
+| b<sub>IC</sub> (ISRF = True) | (6.08 + 0.25 (1+z)<sup>4</sup>) x 10<sup>-16</sup>  |
+| b<sub>sync</sub> | 0.0254 x 10<sup>-16</sup> |
+| b<sub>Coulomb</sub> | 6.13 x 10<sup>-16</sup> |
+| b<sub>brem</sub> | 4.7 x 10<sup>-16</sup> |
 
 # diffData
 This contains the information about the diffusion environment
@@ -15,4 +33,4 @@ This is a unitful quantity (units of distance), that specifies the minimum coher
 This is the index of the magnetic field power-spectrum. The default value is 5/3. 
 
 ## diffConstant
-This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1</sup>. The default value is 3e28 cm<sup>2</sup> s<sup>-1</sup>
+This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1</sup>. The default value is 3 x 10<sup>28</sup> cm<sup>2</sup> s<sup>-1</sup>
