@@ -49,9 +49,12 @@ This sets the minimum sampled radius for all calculations. The value is haloScal
 The minimum sampled energy for WIMP annihilation products. The default is 10<sup>-3</sup> GeV.
 
 ## calcRmax
+The maximum radius sampled during any calculation. This is used as a boundary condition for the Crank-Nicolson solver (electron density set to zero here). For the Green's function approach, this is the maximum radius integrated to when building the Green's functions.
+
+## calcRmaxIntegrate
 The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
-## calcAngMax
+## calcAngMaxIntegrate
 The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngMax **or** calcRmax.
 
 ## rSampleNum
