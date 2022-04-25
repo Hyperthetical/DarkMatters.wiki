@@ -1,5 +1,5 @@
 
-#haloData
+# haloData
 This dictionary stores information on the dark matter density profile. Note that virial properties use the full definition of the contrast parameter.
 
 ## haloName
