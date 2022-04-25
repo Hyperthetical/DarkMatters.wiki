@@ -1,6 +1,6 @@
 Here we will list all the possible parameters of the calcData dictionary.
 
-# calcData parameters
+# General parameters
 First we will specify the general parameters and then use sub-sections for parameters that apply only to certain calculation methods.
 
 ## calcMode
@@ -60,6 +60,16 @@ The number of radial samples used in the calculations. The default is 61. Be car
 ## electronMode
 How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolsen solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
 
+# Crank-Nicolson parameters
+
+## crankMaxSteps
+The maximum number of iterations per time-step for the Crank-Nicolson methods. The default is 100.
+
+## crankDeltaTMin
+The minimum time-step used in the Crank-Nicolson method. The default is 10 years.
+
+## crankDeltaTi
+The initial time-step for the Crank-Nicolson method. The default is 10<sup>9</sup> years.
 
 # Green's function parameters
 
@@ -73,13 +83,3 @@ The path to the c executable when using electronMode = 'green-c'.
 Integer number of threads used for parallel computing used when electronMode = 'green-c'. Default is 4.
 
 
-# Crank-Nicolson parameters
-
-## crankMaxSteps
-The maximum number of iterations per time-step for the Crank-Nicolson methods. The default is 100.
-
-## crankDeltaTMin
-The minimum time-step use din the Crank-Nicolson method. The default is 10 years.
-
-## crankDeltaTi
-The initial time-step for the Crank-Nicolson method. The default is 10<sup>9</sup> years.
