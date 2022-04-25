@@ -25,7 +25,7 @@ More details are discussed in [Particle yield spectra](https://github.com/Hypert
 This signals to the code whether you want annihilation or decay. If unset, the code assumes annihilation. The two possible values are 'annihilation' and 'decay'.
 
 ## crossSection
-The annihilation cross-section (cm<sup>3</sup> s<sup>-1<sup>) or decay rate (s<sup>-1<sup>). The default assumed value is 10<sup>-26</sup>.
+The annihilation cross-section (cm<sup>3</sup> s<sup>-1</sup>) or decay rate (s<sup>-1</sup>). The default assumed value is 10<sup>-26</sup>.
 
 ## spectrumDirectory
 This can be used to point to a folder other than dark_matters/particle_physics for annihilation/decay yield spectra. If unspecified the default is 'dark_matters/particle_physics' directory.
