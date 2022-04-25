@@ -54,14 +54,14 @@ The maximum radius sampled during any calculation. This is used as a boundary co
 ## calcRmaxIntegrate
 The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
-## calcAngMaxIntegrate
-The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngMax **or** calcRmax.
+## calcAngmaxIntegrate
+The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngmaxIntegrate **or** calcRmaxIntegrate.
 
 ## rSampleNum
 The number of radial samples used in the calculations. The default is 61. Be careful about reducing this.
 
 ## electronMode
-How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolsen solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
+How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolson solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
 
 # Crank-Nicolson parameters
 These parameters are used only when electronMode is 'crank-python'
