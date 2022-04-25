@@ -61,6 +61,7 @@ The number of radial samples used in the calculations. The default is 61. Be car
 How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolsen solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
 
 # Crank-Nicolson parameters
+These parameters are used only when electronMode is 'crank-python'
 
 ## crankMaxSteps
 The maximum number of iterations per time-step for the Crank-Nicolson methods. The default is 100.
@@ -72,6 +73,7 @@ The minimum time-step used in the Crank-Nicolson method. The default is 10 years
 The initial time-step for the Crank-Nicolson method. The default is 10<sup>9</sup> years.
 
 # Green's function parameters
+These parameters are used only when electronMode is 'green-c' or 'green-python'
 
 ## rGreenSampleNum
 The number of radial samples used in the Green's function calculations. The default is 121. Be careful about reducing this.
