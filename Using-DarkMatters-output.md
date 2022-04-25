@@ -36,6 +36,9 @@ You can store calculations in files and re-load them for later use.
 You can store results via the method output.makeOutput(calcData,haloData,partData,magData,gasData,diffData,cosmoData,outMode="yaml",fName=None,emOnly=False)
 Such output will be assigned a name based on the calculation parameters.
 
+### outMode
+The output file format. Options are yaml, json, and pickle. The default is yaml.
+
 ### fName
 This is a tag you can specify, it will add this string into the automatically generated file name
 
