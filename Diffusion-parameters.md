@@ -21,6 +21,9 @@ b(E,r) = b<sub>IC</sub> (E/1 GeV)<sup>2</sup> + b<sub>sync</sub> (E/1 GeV)<sup>2
 # diffData
 This contains the information about the diffusion environment
 
+## diffRmax
+The maximum radius sampled during any calculation. This is used as a boundary condition for the electron solvers (electron density set to zero here). The default is twice the virial radius.
+
 ## ISRF
 This flag decides whether the CMB or an inter-stellar radiation field (from M31) is used as seed photons for inverse-Compton scattering calculations. This is boolean and defaults to False (which means CMB only).
 
