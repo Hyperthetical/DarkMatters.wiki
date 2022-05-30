@@ -15,7 +15,7 @@ The form of this varies for different calcMode's. For 'flux' or 'jflux' it takes
 
 ## electronData
 
-This is **None** unless your freqMode was one of: radio, sgamma, gamma, all. It takes the form of 2-dimensional array, one axis being electron energy and the other radius. Units of cm<sup>-3</sup>.   
+This is **None** unless your freqMode was one of: radio, sgamma, gamma, all. It takes the form of 2-dimensional array, one axis being electron energy and the other radius. Units of GeV cm<sup>-3</sup> (to remove the energy unit divide by the electron mass in GeV).   
 
 ## primaryEmData
 
