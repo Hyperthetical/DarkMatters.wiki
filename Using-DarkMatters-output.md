@@ -33,7 +33,7 @@ This is **None** unless your freqMode was one of: radio, all. It takes the form 
 You can store calculations in files and re-load them for later use.
 
 ## Storing results
-You can store results via the method output.makeOutput(calcData,haloData,partData,magData,gasData,diffData,cosmoData,outMode="yaml",fName=None,emOnly=False)
+You can store results via the method `output.makeOutput(calcData,haloData,partData,magData,gasData,diffData,cosmoData,outMode="yaml",fName=None,emOnly=False)`
 Such output will be assigned a name based on the calculation parameters.
 
 ### outMode
@@ -46,4 +46,4 @@ This is a tag you can specify, it will add this string into the automatically ge
 If False, all data is written to the output file. If True, the calcData['results']['finalData'] will be left out.
 
 ## Loading results
-To load output simply use the input.readDMOutput(fName) method, where fName is the file path you wish to load
+To load output simply use the `input.readDMOutput(fName)` method, where fName is the file path you wish to load
