@@ -32,3 +32,6 @@ These are characteristic scales for the magnetic field profile. They have units 
 
 ## magIndex and magIndex2
 These are the exponents on the magnetic field profile. magIndex2 is only used for the 'doublebeta' profile.
+
+## magFieldAverage
+This allows you to manually set the magnetic field average strength (used only for Green's function calculations).
