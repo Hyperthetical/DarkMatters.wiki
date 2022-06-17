@@ -50,7 +50,7 @@ Now, let's say we want to determine the integrated gamma-ray flux within 10 kpc 
         unit: "MHz"
       fSampleNum: 70
       fSampleSpacing: "log"
-      calcRmax:
+      calcRmaxIntegrate:
         value: 10.0
         unit: "kpc"
 
@@ -69,7 +69,7 @@ Let's get more complicated. How about a radio calculation? To do this we must ex
         value: 0.001
         unit: "Mpc"
       haloDistance: 
-        value: 5.0
+        value: 50.0
         unit: "kpc" 
 
     magData:
@@ -78,7 +78,7 @@ Let's get more complicated. How about a radio calculation? To do this we must ex
         value: 1.e-6
         unit: "gauss"
       magScale: 
-        value: 35.0
+        value: 100.0
         unit: "pc"
 
     gasData:
@@ -87,7 +87,7 @@ Let's get more complicated. How about a radio calculation? To do this we must ex
         value: 1.e-4
         unit: "1/cm^3"
       gasScale: 
-        value: 35.0
+        value: 100.0
         unit: "pc" 
 
     diffData:
@@ -99,7 +99,7 @@ We will keep using our WIMP decaying into tau-leptons model
       partModel: "tautau"
       emModel: "decay"
 
-Finally, we need calculation parameters. Say I want an integrated flux within 10 kpc at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode (it's okay if diffData['lossOnly'] = True) The simplest form we can specify looks like this
+Finally, we need calculation parameters. Say I want an integrated flux within 10 kpc at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
  
     calcData:
       calcMode: "flux"
@@ -117,7 +117,6 @@ Finally, we need calculation parameters. Say I want an integrated flux within 10
         unit: "MHz"
       fSampleNum: 40
       fSampleSpacing: "log"
-      calcRmax:
+      calcRmaxIntegrate:
         value: 10.0
         unit: "kpc"
-      electronMode: "python"
