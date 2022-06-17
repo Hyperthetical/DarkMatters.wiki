@@ -55,33 +55,39 @@ The maximum radius for flux integration when using calcMode = 'flux'. Units of d
 The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngmaxIntegrate **or** calcRmaxIntegrate.
 
 ## rSampleNum
-The number of radial samples used in the calculations. The default is 61. Be careful about reducing this.
+The number of radial samples used in the calculations. The default is 50 for Green's functions and 70 for ADI. Be careful about reducing this.
 
 ## electronMode
-How electron equilibrium distributions are found. The default is 'crank-python' which uses a Crank-Nicolson solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. Note that, for Green's functions methods, the python mode is very slow currently, use c. 
+How electron equilibrium distributions are found. The default is 'adi-python' which uses an accelerated ADI solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
 
-# Crank-Nicolson parameters
-These parameters are used only when electronMode is 'crank-python'
+# ADI parameters
+These parameters are used only when electronMode is 'adi-python'
 
-## crankMaxSteps
-The maximum number of iterations per time-step for the Crank-Nicolson methods. The default is 100.
+## adiMaxSteps
+The maximum number of iterations per time-step for the ADI method. The default is 100.
 
-## crankDeltaTMin
-The minimum time-step used in the Crank-Nicolson method. The default is 10 years.
+## adiDeltaTMin
+The minimum time-step used in the ADI method. The default is 10 years.
 
-## crankDeltaTi
-The initial time-step for the Crank-Nicolson method. The default is 10<sup>9</sup> years.
+## adiDeltaTi
+The initial time-step for the ADI method. The default is 10<sup>9</sup> years.
 
 # Green's function parameters
 These parameters are used only when electronMode is 'green-c' or 'green-python'
 
 ## rGreenSampleNum
-The number of radial samples used in the Green's function calculations. The default is 121. Be careful about reducing this.
+The number of radial samples used in the Green's function calculations. The default is 61. Be careful about reducing this.
+
+## eGreenSampleNum
+The number of energy samples used in the Green's function calculations. The default is 201. Be careful about reducing this.
 
 ## electronExecFile
 The path to the c executable when using electronMode = 'green-c'. 
 
 ## numThreads
-Integer number of threads used for parallel computing used when electronMode = 'green-c'. Default is 4.
+Integer number of threads used for parallel computing of Green's function. Default is 4.
+
+## numImages
+Integer number of image charges used when electronMode = 'green-c'. Default is 10. 
 
 
