@@ -4,7 +4,7 @@ To run DarkMatters you need to have all your dictionaries sorted out. This can b
 
 This method is fully specified as `runCalculation(calcData,haloData,partData,magData,gasData,diffData,cosmoData,overWriteElectrons=True,clear="all")`
 
-It requires all the dictionaries as parameters and has two optional arguments
+It requires all the dictionaries as parameters and has two optional arguments. The output is the full set of dictionaries, will a populated dictionary in `calcData['results']`.
 
 ## overWriteElectrons
 If this is True then any existing data in `calcData['results']['electronData']` is over-written. If False, then only missing values will be filled in.
