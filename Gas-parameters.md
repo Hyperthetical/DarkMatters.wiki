@@ -30,3 +30,6 @@ These are characteristic scales for the gas density profile. They have units of 
 
 ## gasIndex and gasIndex2
 These are the exponents on the gas density profile. gasIndex2 is only used for the 'doublebeta' profile.
+
+## gasAverageDensity
+This allows you to manually set the average gas density (used only for Green's function calculations).
