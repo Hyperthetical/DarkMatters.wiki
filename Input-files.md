@@ -24,7 +24,7 @@ An issue has arisen, what are the units of the specified quantities? Well we can
         value: 5.0
         unit: "kpc" 
 
-Note that the unit must be in an astropy format. 
+Note that the unit string must be in an astropy format. 
 
 # Calculations
 
