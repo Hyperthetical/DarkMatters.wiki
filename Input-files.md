@@ -2,7 +2,7 @@ Here we will discuss how to build your input files. We will use yaml for our exa
 
 # Specifying our dictionaries
 
-An input file can contain as many or as few of the dictionaries as you want. If we want to build a halo we can write the following into `example.yaml` do the following
+An input file can contain as many or as few of the dictionaries as you want. If we want to build a halo we can write the following into `example.yaml` 
 
     haloData:
       haloName: "example"
