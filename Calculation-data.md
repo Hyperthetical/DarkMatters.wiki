@@ -8,7 +8,7 @@ This specifies your final output calculated quantity, options are
 
 | calcMode     | Description | Needed values |
 | ----------- | ----------- | ----------- | 
-| flux | Integrated flux | calcRmaxIntegrate *or* calcAngmaxIntegrate |
+| flux | Integrated flux | calcRmaxIntegrate **or** calcAngmaxIntegrate |
 | sb | Surface brightness | |
 | jflux | Flux from a J/D-factor | haloJFactor or haloDFactor |
 
