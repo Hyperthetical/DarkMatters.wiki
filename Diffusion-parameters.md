@@ -31,10 +31,10 @@ This contains the information about the diffusion environment
 The maximum radius sampled during any calculation. This is used as a boundary condition for the electron solvers (electron density set to zero here). The default is twice the virial radius.
 
 ## photonDensity
-This is the energy density of ambient photon fields for inverse-Compton scattering.
+This is the energy density of ambient photon fields for inverse-Compton scattering. Default is 0, this means only the CMB is considered.
 
 ## photonTemp
-The temperature of ambient photon fields (assumes thermal distribution)
+The temperature of ambient photon fields (assumes thermal distribution). The default is 2.7255 K (CMB).
 
 ## lossOnly
 This boolean flag decides whether you want spatial diffusion enabled or not. The default is True, meaning no diffusion is considered.
