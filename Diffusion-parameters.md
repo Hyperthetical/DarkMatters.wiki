@@ -6,6 +6,8 @@ D(E,r) = D<sub>0</sub> (E/1 GeV)<sup>2-&delta;</sup> (B(r)/B(0))<sup>&delta;-2</
 | diffConstant | D<sub>0</sub> |
 | diffIndex | &delta; |
 
+Note that the magnetic field spatial dependency is neglected when using Green's function methods.
+
 # Loss function
 b(E,r) = b<sub>IC</sub> (E/1 GeV)<sup>2</sup> + b<sub>sync</sub> (E/1 GeV)<sup>2</sup> (B(r)/1 &mu;G)<sup>2</sup> + b<sub>Coulomb</sub> (n<sub>e</sub>(r)/1 cm<sup>-3</sup>) (1+ln[(E/1 GeV) (1 cm<sup>-3</sup>/n<sub>e</sub>(r))]/75) + b<sub>brem</sub> n<sub>e</sub>(r) E
 
@@ -19,6 +21,8 @@ b(E,r) = b<sub>IC</sub> (E/1 GeV)<sup>2</sup> + b<sub>sync</sub> (E/1 GeV)<sup>2
 | Property | Symbol|
 | ----------- | ----------- |
 | photonDensity | uPh |
+
+Note that B(r)and n<sub>e</sub>(r) are replaced by their spatial averages when using Green's function methods.
 
 # diffData
 This contains the information about the diffusion environment
