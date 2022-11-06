@@ -27,6 +27,8 @@ This dictionary tells DarkMatters what you want it to compute using the other di
 
 Finaly, if 'calcMode' is set to 'flux', you must provide either 'calcRmaxIntegrate' or 'calcAngmaxIntegrate' to specify the radius you want to integrate the flux out to.
 
+More info can be found here: [calcData](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
+
 # Specifying our dictionaries
 
 An input file can contain as many or as few of the dictionaries as you want. If we want to build a halo we can write the following into `example.yaml` 
