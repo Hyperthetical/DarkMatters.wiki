@@ -1,5 +1,32 @@
 Here we will discuss how to build your input files. We will use yaml for our examples here. 
 
+# Minimal requirements
+Here we will explore the minimum requirements for input dictionaries
+
+## haloData
+
+### Flux or surface brightness
+For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing haloMvir (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
+| Category 1 | Category 2|
+| ----------- | ----------- | 
+| haloScale, haloCvir | haloMvir, haloRvir, haloNorm, haloNormRelative |
+
+Additionally, you must specify a luminosity distance (haloDistance) and/or a redshift (haloZ) for the halo.
+
+### Flux from Jfactor/Dfactor
+The only information you need to specify is haloJFactor or haloDFactor as appropriate
+
+## gasData and magData
+These specify our gas and magnetic environments. They need to be specified when we use 'radio', 'sgamma', 'gamma', or 'all' calcMode options. You can follow these links to see more about them: [gasData](https://github.com/Hyperthetical/DarkMatters/wiki/Gas-parameters) and [magData](https://github.com/Hyperthetical/DarkMatters/wiki/Magnetic-field-parameters).
+
+## diffData
+This dictionary is needed if you want to have diffusive processes considered. The minimum specification is to set the lossOnly property to False. In this case default values will be used (more in [diffData](https://github.com/Hyperthetical/DarkMatters/wiki/Diffusion-parameters)).
+
+## calcData
+This dictionary tells DarkMatters what you want it to compute using the other dictionaries. A minimal specification is to provide 'calcMode' (what we calculating), 'freqMode' (what frequency band), 'mWIMP' (a set of WIMP masses to use), and information about what frequencies (in MHz) you want the calculations done at. This last can be done in two ways: the first is manually specify via a list called 'fSampleValues', otherwise provide 'fSampleLimits', 'fSampleNum', and 'fSampleSpacing'. 
+
+Finaly, if 'calcMode' is set to 'flux', you must provide either 'calcRmaxIntegrate' or 'calcAngmaxIntegrate' to specify the radius you want to integrate the flux out to.
+
 # Specifying our dictionaries
 
 An input file can contain as many or as few of the dictionaries as you want. If we want to build a halo we can write the following into `example.yaml` 
