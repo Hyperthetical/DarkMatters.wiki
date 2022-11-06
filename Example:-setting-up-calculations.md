@@ -1,4 +1,4 @@
-Here we will discuss how to build your input files. We will use yaml for our examples here. 
+Here we will discuss how to build your input files. We will use yaml for our examples here. Note that there is an example include in the repo, `example_coma_cluster.ipynb` which uses the input files `coma.yaml` and `calculation.yaml`. 
 
 # Minimal requirements
 Here we will explore the minimum requirements for input dictionaries
