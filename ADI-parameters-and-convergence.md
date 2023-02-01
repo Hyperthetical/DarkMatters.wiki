@@ -15,6 +15,9 @@ This parameter can be greatly reduced from the default value (100). It should st
 ## diffData['lossOnly']
 This could be set to True to gain a little bit of speed (about a 25% improvement). Note the speed gain here is much lower than in the Green's approach. Importantly, the surface brightness distribution is significantly affected by this flag at small radii. So whether you use it should depend on what you are calculating (my advice would be not to use this for optimisation).
 
+## calcData['rSampleNum'] and calcData['eSampleNum']
+These can be reduced from the average (80) to 50. This provides around a 14% speed-up.
+
 # Dwarf galaxies
 
 Dwarf environments have diffusion as the dominant process. This means we have to lose some speed to keep our diffusion accuracy high. 
