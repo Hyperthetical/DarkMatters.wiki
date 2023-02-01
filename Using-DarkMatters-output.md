@@ -37,7 +37,7 @@ You can store results via the method `output.makeOutput(calcData,haloData,partDa
 Such output will be assigned a name based on the calculation parameters.
 
 ### outMode
-The output file format. Options are yaml, json, and pickle. The default is yaml.
+The output file format. Options are yaml and json. The default is yaml.
 
 ### tag
 This is a tag you can specify, it will add this string into the automatically generated file name
