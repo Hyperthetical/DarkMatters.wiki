@@ -29,4 +29,4 @@ This may need to be lower than the default (10 yr), either 1 or 0.1 yr should be
 This maybe need to be larger than the default (2e9 yr). If ADI convergence is an issue you can increase this by several orders of magnitude. This mostly concerns the diffusion of lower energy electrons so consult the non-convergence plot to check what is happening.
 
 ## calcData['log10RSampleMinFactor']
-For a dwarf galaxy -3 might be too small. You only need something that is a bit smaller than the scale radius usually (-2 or -1) should be work well in principle. 
+For a dwarf galaxy -3 might be too small. You only need something that is a bit smaller than the scale radius usually, -2 or -1 should be work well in principle. 
