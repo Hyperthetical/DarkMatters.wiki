@@ -11,22 +11,26 @@ All output is stored in calcData['results']. Several things can be found here:
 
 ## finalData
 
-The form of this varies for different calcMode's. For 'flux' or 'jflux' it takes the form of a 1-dimensional array whose axis corresponds to frequency values specified (units of Jy). For 'sb' it is a 2-dimensional array with axes of frequency and angular radius (units of Jy/arcminute<sup>2</sup>). 
+The form of this varies for different calcMode's. It takes the form of a list of arrays (1 for each WIMP mass used). For 'flux' or 'jflux' the arrays are 1-dimensional objects whose axis corresponds to frequency values specified (units of Jy). For 'sb' they are a 2-dimensional arrays with axes of frequency and angular radius (units of Jy/arcminute<sup>2</sup>). 
 
 ## electronData
 
+Again this is a list of array objects (1 per WIMP mass used).
 This is **None** unless your freqMode was one of: radio, sgamma, gamma, all. It takes the form of 2-dimensional array, one axis being electron energy and the other radius. Units of GeV cm<sup>-3</sup> (to remove the energy unit divide by the electron mass in GeV).   
 
 ## primaryEmData
 
+Again this is a list of array objects (1 per WIMP mass used).
 This is **None** unless your freqMode was one of: pgamma, gamma, all. It takes the form of 2-dimensional array, one axis being frequency and the other radius. Units of GeV cm<sup>-3</sup>.  
 
 ## secondaryEmData
 
+Again this is a list of array objects (1 per WIMP mass used).
 This is **None** unless your freqMode was one of: sgamma, gamma, all. It takes the form of 2-dimensional array, one axis being frequency and the other radius. Units of GeV cm<sup>-3</sup>.  
 
 ## radioEmData
 
+Again this is a list of array objects (1 per WIMP mass used).
 This is **None** unless your freqMode was one of: radio, all. It takes the form of 2-dimensional array, one axis being frequency and the other radius. Units of GeV cm<sup>-3</sup>.
 
 # Storing and loading results
