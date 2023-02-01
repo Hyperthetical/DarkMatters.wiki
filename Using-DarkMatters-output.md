@@ -46,4 +46,4 @@ This is a tag you can specify, it will add this string into the automatically ge
 If False, all data is written to the output file. If True, the calcData['results']['finalData'] will be left out.
 
 ## Loading results
-To load output simply use the `calcData,haloData,partData,magData,gasData,diffData,cosmoData = input.readDMOutput(fName)` method, where fName is the file path you wish to load. 
+To load output simply use the `data = input.readDMOutput(fName)` method, where fName is the file path you wish to load. `data` will be a dictionary containing all of the DarkMatters dictionaries written to the output file.
