@@ -12,6 +12,9 @@ Galaxy clusters are dominated by loss processes, thus we can relax some of the A
 ## calcData['adiMaxSteps']
 This parameter can be greatly reduced from the default value (100). It should still work with 20 in a galaxy cluster. 
 
+## diffData['lossOnly']
+This could be set to True to gain a little bit of speed (about a 25% improvement). Note the speed gain here is much lower than in the Green's approach. Importantly, the surface brightness distribution is significantly affected by this flag at small radii. So whether you use it should depend on what you are calculating (my advice would be not to use this for optimisation).
+
 # Dwarf galaxies
 
 Dwarf environments have diffusion as the dominant process. This means we have to lose some speed to keep our diffusion accuracy high. 
