@@ -5,7 +5,7 @@ To run DarkMatters you need to have all your dictionaries sorted out. This can b
     import sys
     sys.path.append(os.path.join(dark_matters_path))
 
-Where `dark_matter_path` is the file-path to the DarkMatters folder
+Where `dark_matters_path` is the file-path to the DarkMatters folder
 
 # Import your methods
 There are 3 main things you would import: 
