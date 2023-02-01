@@ -1,0 +1,26 @@
+Here we will discuss some parameter choices for optimisation of speed/accuracy in various types of halo
+
+# ADI convergence
+If the ADI algorithm does not meet internal convergence standards then a map of the relative change in the solution at the last time-step is produced. You can scan this to see if it is reasonable. Some regions are more relevant than others, non-convergence at the maximum energy is usually negligible (as most WIMP models have 0 electrons produced at this energy). Otherwise you can be happy if the majority of the significant parameter space (small radii and energies above 1 GeV) have a maximum relative change < 1%. 
+
+In further sections we will detail some parameters that help in non-convergence situations.
+
+# Galaxy clusters
+
+Galaxy clusters are dominated by loss processes, thus we can relax some of the ADI parameters and gain speed without losing accuracy. 
+
+## calcData['adiMaxSteps']
+This parameter can be greatly reduced from the default value (100). It should still work with 20 in a galaxy cluster. 
+
+# Dwarf galaxies
+
+Dwarf environments have diffusion as the dominant process. This means we have to lose some speed to keep our diffusion accuracy high. 
+
+## calcData['adiMaxSteps']
+This should be at least 100 (the run time depends linearly on this parameter).
+
+## calcData['adiDeltaTMin']
+This may need to be lower than the default (10 yr), either 1 or 0.1 yr should be sufficient.  
+
+## calcData['adiDeltaTi]
+This maybe need to be larger than the default (2e9 yr). If ADI convergence is an issue you can increase this by several orders of magnitude. This mostly concerns the diffusion of lower energy electrons so consult the non-convergence plot to check what is happening.
