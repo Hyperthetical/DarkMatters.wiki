@@ -45,6 +45,9 @@ This is currently only used to specify the size of the core in the cgnfw profile
 ## haloRvir
 This is the virial radius of the halo, it has units of distance.
 
+## greenAveragingScale
+This is the scale on which magnetic field strength and gas density are averaged when using Green's function calculations. Units of distance. Defaults to haloScale.
+
 ## haloMvir
 The virial mass of the halo, units of mass.
 
