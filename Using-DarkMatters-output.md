@@ -8,6 +8,7 @@ All output is stored in calcData['results']. Several things can be found here:
 | calcData['results']['primaryEmData'] | Emissivity for 'pgamma' |
 | calcData['results']['secondaryEmData'] | Emissivity for 'sgamma' |
 | calcData['results']['radioEmData'] | Emissivity for 'radio' |
+| calcData['results']['units'] | Unit dictionary for results|
 
 ## finalData
 
