@@ -23,9 +23,11 @@ dataSets now holds all of the input dictionaries.
 
 # Running your calculations
 
-We use the fully specified method `runCalculation(**dataSets,overWriteElectrons=True,clear="all")`
+We use the fully specified method 
 
-It requires all the dictionaries as parameters and has two optional arguments. The output is a dictionary containing a full set of all DarkMatters dictionaries, with a populated dictionary in `calcData['results']`.
+    outData = runCalculation(**dataSets,overWriteElectrons=True,clear="all")`
+
+It requires all the dictionaries as parameters and has two optional arguments. Now outData will be a dictionary containing a full set of all DarkMatters dictionaries, with a populated dictionary in `calcData['results']`.
 
 ## overWriteElectrons
 If this is True then any existing data in `calcData['results']['electronData']` is over-written. If False, then only missing values will be filled in.
