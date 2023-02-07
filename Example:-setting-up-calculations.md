@@ -27,10 +27,11 @@ This dictionary tells DarkMatters what you want it to compute using the other di
 
 Finaly, if 'calcMode' is set to 'flux', you must provide either 'calcRmaxIntegrate' or 'calcAngmaxIntegrate' to specify the radius you want to integrate the flux out to.
 
+More info can be found here: [calcData](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
+
 ## partData
 The particle physics information. This requires only two pieces of information: 'partModel' and 'emModel'. See [partData](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-physics).
 
-More info can be found here: [calcData](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
 
 # Specifying our dictionaries
 
