@@ -3,7 +3,7 @@ To run DarkMatters you need to have all your dictionaries sorted out. This can b
 # Set your path
 
     import sys
-    sys.path.append(os.path.join(dark_matters_path))
+    sys.path.append(dark_matters_path)
 
 Where `dark_matters_path` is the file-path to the DarkMatters folder
 
@@ -15,24 +15,17 @@ There are 3 main things you would import:
     from dark_matters.output import makeOutput
 
 # Import your dictionaries
-Now you can use `readInputFile` to import your dictionaries. Let's say you have two files: one with all the halo-environment information `halo_info_file` and the other with only calcData and partData (i.e. stuff independent of the halo) `calculation_info_file`. We would do the following
+Now you can use `readInputFile` to import your dictionaries. Let's say you have a file with all your dictionaries: `calculation_info_file`. We would do the following
 
-    dataSets = readInputFile(halo_info_file)
-    haloData = dataSets['haloData']
-    gasData = dataSets['gasData']
-    magData = dataSets['magData']
-    diffData = dataSets['diffData']
-    dataSets2 = readInputFile(calculation_info_file)
-    calcData = dataSets2['calcData']
-    partData = dataSets2['partData']
-    cosmoData = dataSets2['cosmoData']
+    dataSets = readInputFile(calculation_info_file)
 
+dataSets now holds all of the input dictionaries.
 
 # Running your calculations
 
-We use the fully specified method `runCalculation(calcData,haloData,partData,magData,gasData,diffData,cosmoData,overWriteElectrons=True,clear="all")`
+We use the fully specified method `runCalculation(**dataSets,overWriteElectrons=True,clear="all")`
 
-It requires all the dictionaries as parameters and has two optional arguments. The output is the full set of dictionaries, with a populated dictionary in `calcData['results']`.
+It requires all the dictionaries as parameters and has two optional arguments. The output is a dictionary containing a full set of all DarkMatters dictionaries, with a populated dictionary in `calcData['results']`.
 
 ## overWriteElectrons
 If this is True then any existing data in `calcData['results']['electronData']` is over-written. If False, then only missing values will be filled in.
