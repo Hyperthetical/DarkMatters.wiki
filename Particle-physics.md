@@ -4,7 +4,7 @@
 This dictionary contains particle physics information, i.e. what happens when your WIMP annihilates or decays?
 
 ## partModel
-This is a label for the WIMP annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html):
+This is a label for the WIMP annihilation/decay products model. It is used to access stored files in the particle_physics directory. The following models use [PPPC4DMID](http://www.marcocirelli.net/PPPC4DMID.html) (please cite if you use these):
 
 | partModel     | Description |
 | ----------- | ----------- |
