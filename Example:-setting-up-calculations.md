@@ -127,7 +127,7 @@ Let's get more complicated. How about a radio calculation? To do this we must ex
         unit: "pc" 
 
     diffData:
-      lossOnly: True
+      lossOnly: False
 
 We will keep using our WIMP decaying into tau-leptons model  
 
