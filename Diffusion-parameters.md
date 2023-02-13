@@ -37,7 +37,7 @@ This is the energy density of ambient photon fields for inverse-Compton scatteri
 The temperature of ambient photon fields (assumes thermal distribution). The default is 2.7255 K (CMB). This parameter only affects inverse-Compton scattering calculations.
 
 ## lossOnly
-This boolean flag decides whether you want spatial diffusion enabled or not. The default is True, meaning no diffusion is considered.
+This boolean flag decides whether you want spatial diffusion enabled or not. The default is False, meaning diffusion is considered.
 
 ## diffIndex
 This is the index of the magnetic field power-spectrum. The default value is 1/3 (Kolmogorov turbulence). 
