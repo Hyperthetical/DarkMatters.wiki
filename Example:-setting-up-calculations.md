@@ -20,7 +20,7 @@ The only information you need to specify is haloJFactor or haloDFactor as approp
 These specify our gas and magnetic environments. They need to be specified when we use 'radio', 'sgamma', 'gamma', or 'all' calcMode options. You can follow these links to see more about them: [gasData](https://github.com/Hyperthetical/DarkMatters/wiki/Gas-parameters) and [magData](https://github.com/Hyperthetical/DarkMatters/wiki/Magnetic-field-parameters).
 
 ## diffData
-This dictionary is needed if you want to have diffusive processes considered. The minimum specification is to set the lossOnly property to False. In this case default values will be used (more in [diffData](https://github.com/Hyperthetical/DarkMatters/wiki/Diffusion-parameters)).
+This dictionary is needed if you want to have diffusive processes considered. The minimum specification is to set the lossOnly property to False. More in [diffData](https://github.com/Hyperthetical/DarkMatters/wiki/Diffusion-parameters).
 
 ## calcData
 This dictionary tells DarkMatters what you want it to compute using the other dictionaries. A minimal specification is to provide 'calcMode' (what we calculating), 'freqMode' (what frequency band), 'mWIMP' (a set of WIMP masses to use), and information about what frequencies (in MHz) you want the calculations done at. This last can be done in two ways: the first is manually specify via a list called 'fSampleValues', otherwise provide 'fSampleLimits', 'fSampleNum', and 'fSampleSpacing'. 
@@ -86,6 +86,9 @@ Now, let's say we want to determine the integrated gamma-ray flux within 10 kpc 
       calcRmaxIntegrate:
         value: 10.0
         unit: "kpc"
+    
+    diffData:
+      lossOnly: True
 
 This file could now be fed into the dark_matters.input.readInputFile method, which will output all the needed dictionaries.
 
