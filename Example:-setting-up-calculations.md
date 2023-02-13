@@ -88,7 +88,7 @@ Now, let's say we want to determine the integrated gamma-ray flux within 10 kpc 
         unit: "kpc"
     
     diffData:
-      lossOnly: True
+      lossOnly: False
 
 This file could now be fed into the dark_matters.input.readInputFile method, which will output all the needed dictionaries.
 
