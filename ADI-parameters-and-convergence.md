@@ -16,7 +16,7 @@ This parameter can be greatly reduced from the default value (100). It should st
 This could be set to True to gain a little bit of speed (about a 25% improvement). Note the speed gain here is much lower than in the Green's approach. Importantly, the surface brightness distribution is significantly affected by this flag at small radii. So whether you use it should depend on what you are calculating (my advice would be not to use this for optimisation).
 
 ## calcData['rSampleNum'] and calcData['eSampleNum']
-These can be reduced from the average (80) to 50. This provides around a 14% speed-up.
+These can be reduced from the default (80) to 50. This provides around a 14% speed-up.
 
 # Dwarf galaxies
 
@@ -26,7 +26,7 @@ Dwarf environments have diffusion as the dominant process. This means we have to
 This should be at least 100 (the run time depends linearly on this parameter).
 
 ## calcData['adiDeltaTMin']
-This may need to be lower than the default (10 yr), 0.1 yr should be sufficient. An order of magnitude change here is roughly a 5% difference is speed.  
+This may need to be lower than the default (10 yr), 0.1 yr should be sufficient. An order of magnitude change here is roughly a 5% difference is speed. See calcData['log10RSampleMinFactor'] for more detail (as these two have correlated effects on convergence).
 
 ## calcData['adiDeltaTi]
 This maybe need to be larger than the default (2e9 yr). If ADI convergence is an issue you can increase this by several orders of magnitude. This mostly concerns the diffusion of lower-energy electrons, so only adjust this parameter if there are significant issues in low-energy electron convergence. Consult the non-convergence plot to check what is happening in this regard.
