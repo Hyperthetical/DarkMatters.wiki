@@ -91,7 +91,7 @@ This file could now be fed into the dark_matters.input.readInputFile method, whi
 
 # Another example
 
-Let's get more complicated. How about a radio calculation? This time we can use a real target: the Segue I dwarf galaxy. We will source our halo and magnetic field values from 1507.03589 (also summarised in Table 2 of 1705.09384). We will now start to populate an input file `segue_1.yaml`  
+Let's get more complicated. How about a radio calculation? This time we can use a real target: the Segue I dwarf galaxy. We will source our halo and magnetic field values from [1507.03589](https://arxiv.org/abs/1507.03589) (also summarised in Table 2 of [1705.09384](https://arxiv.org/abs/1705.09384)). We will now start to populate an input file `segue_1.yaml`  
 
     haloData:
       haloName: "segue1"
@@ -131,13 +131,13 @@ Let's get more complicated. How about a radio calculation? This time we can use 
         value: 3.0e+26
         unit: "cm^2/s"
 
-For the gas data we use 1007.4198. We will use a WIMP annihilating into b-quarks model  
+For the gas data we use [1007.4198](https://arxiv.org/abs/1007.4198). We will use a WIMP annihilating into b-quarks model  
 
     partData:
       partModel: "bb"
       emModel: "annihilation"
 
-Finally, we need calculation parameters. Say I want an integrated flux within 4 degrees (to match 1507.03589) at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
+Finally, we need calculation parameters. Say I want an integrated flux within 4 degrees (to match [1507.03589](https://arxiv.org/abs/1507.03589)) at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
  
     calcData:
       calcMode: "flux"
@@ -164,8 +164,8 @@ Finally, we need calculation parameters. Say I want an integrated flux within 4 
 
 Note that for this dwarf-galaxy halo I need to specify `calcData['adiDeltaTMin'] = 0.1` (unit is years) to avoid convergence issues with default parameters (see [here](https://github.com/Hyperthetical/DarkMatters/wiki/ADI-parameters-and-convergence) for details).
 
-You can use your results to find some constraints on the cross section. To do this note that 1507.03589 find the flux within 4 degrees must be less than 0.57 Jy. To get a simple 95% upper-limit we can do that following
+You can use your results to find some constraints on the cross section. To do this note that [1507.03589](https://arxiv.org/abs/1507.03589) find the flux within 4 degrees must be less than 0.57 Jy at 1.4 GHz. To get a simple 95% upper-limit we can do that following
 
   upper-limit = 2*0.57/(DM flux at 1.4 GHz)
 
-See the Coma example and [this](https://github.com/Hyperthetical/DarkMatters/wiki/Running-DarkMatters) Wiki page for how to get the flux.
+See the Coma example and the Wiki pages on [running](https://github.com/Hyperthetical/DarkMatters/wiki/Running-DarkMatters) and [using the output](https://github.com/Hyperthetical/DarkMatters/wiki/Using-DarkMatters-output) of DarkMatters for how to get the flux.
