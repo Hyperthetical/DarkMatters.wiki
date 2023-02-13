@@ -1,4 +1,4 @@
-Here we will discuss how to build your input files. We will use yaml for our examples here. Note that there is an example include in the repo, `example_coma_cluster.ipynb` which uses the input files `coma.yaml` and `calculation.yaml`. 
+Here we will discuss how to build your input files. We will use yaml for our examples here. Note that there is an example include in the repo, `example_coma_cluster.ipynb` which uses the input file `coma.yaml`.
 
 # Minimal requirements
 Here we will explore the minimum requirements for input dictionaries
@@ -91,10 +91,12 @@ This file could now be fed into the dark_matters.input.readInputFile method, whi
 
 # Another example
 
-Let's get more complicated. How about a radio calculation? This time we can use a real target: the Segue I dwarf galaxy. We will source our halo values from 1507.03589. We must now expand our input file to include magnetic fields, gas densities, and diffusion
+Let's get more complicated. How about a radio calculation? This time we can use a real target: the Segue I dwarf galaxy. We will source our halo and magnetic field values from 1507.03589 (also summarised in Table 2 of 1705.09384). We will now start to populate an input file `segue_1.yaml`  
 
     haloData:
       haloName: "segue1"
+      haloProfile: "einasto"
+      haloIndex: 0.3333
       haloNorm: 
         value: 1.738e+8
         unit: "Msun/kpc^3"
@@ -106,13 +108,10 @@ Let's get more complicated. How about a radio calculation? This time we can use 
         unit: "kpc" 
 
     magData:
-      magProfile: "exp"
+      magProfile: "flat"
       magNorm: 
-        value: 1.e-6
+        value: 2.e-6
         unit: "gauss"
-      magScale: 
-        value: 100.0
-        unit: "pc"
 
     gasData:
       gasProfile: "exp"
@@ -120,16 +119,25 @@ Let's get more complicated. How about a radio calculation? This time we can use 
         value: 1.e-4
         unit: "1/cm^3"
       gasScale: 
-        value: 100.0
+        value: 38.0
         unit: "pc" 
+     
+    diffData:
+      diffIndex: 0.7
+      diffRmax:
+        value: 1.6
+        unit: "kpc"
+      diffConstant:
+        value: 3.0e+26
+        unit: "cm^2/s"
 
-We will keep using our WIMP decaying into tau-leptons model  
+For the gas data we use 1007.4198. We will use a WIMP annihilating into b-quarks model  
 
     partData:
-      partModel: "tautau"
-      emModel: "decay"
+      partModel: "bb"
+      emModel: "annihilation"
 
-Finally, we need calculation parameters. Say I want an integrated flux within 10 kpc at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
+Finally, we need calculation parameters. Say I want an integrated flux within 4 degrees (to match 1507.03589) at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
  
     calcData:
       calcMode: "flux"
@@ -147,11 +155,17 @@ Finally, we need calculation parameters. Say I want an integrated flux within 10
         unit: "MHz"
       fSampleNum: 40
       fSampleSpacing: "log"
-      calcRmaxIntegrate:
-        value: 10.0
-        unit: "kpc"
+      calcAngmaxIntegrate:
+        value: 4
+        unit: "degree"
       adiDeltaTMin:
         value: 0.1
         unit: "yr"
 
-Note that for this dwarf-galaxy-type halo I need to specify calcData['adiDeltaTMin'] = 0.1 yr to avoid convergence issues with default parameter (see [here](https://github.com/Hyperthetical/DarkMatters/wiki/ADI-parameters-and-convergence) for details).
+Note that for this dwarf-galaxy halo I need to specify `calcData['adiDeltaTMin'] = 0.1` (unit is years) to avoid convergence issues with default parameters (see [here](https://github.com/Hyperthetical/DarkMatters/wiki/ADI-parameters-and-convergence) for details).
+
+You can use your results to find some constraints on the cross section. To do this note that 1507.03589 find the flux within 4 degrees must be less than 0.57 Jy. To get a simple 95% upper-limit we can do that following
+
+  upper-limit = 2*0.57/(DM flux at 1.4 GHz)
+
+See the Coma example and [this](https://github.com/Hyperthetical/DarkMatters/wiki/Running-DarkMatters) Wiki page for how to get the flux.
