@@ -26,10 +26,10 @@ Dwarf environments have diffusion as the dominant process. This means we have to
 This should be at least 100 (the run time depends linearly on this parameter).
 
 ## calcData['adiDeltaTMin']
-This may need to be lower than the default (10 yr), either 1 or 0.1 yr should be sufficient.  
+This may need to be lower than the default (10 yr), 0.1 yr should be sufficient. An order of magnitude change here is roughly a 5% difference is speed.  
 
 ## calcData['adiDeltaTi]
-This maybe need to be larger than the default (2e9 yr). If ADI convergence is an issue you can increase this by several orders of magnitude. This mostly concerns the diffusion of lower energy electrons so consult the non-convergence plot to check what is happening.
+This maybe need to be larger than the default (2e9 yr). If ADI convergence is an issue you can increase this by several orders of magnitude. This mostly concerns the diffusion of lower-energy electrons, so only adjust this parameter if there are significant issues in low-energy electron convergence. Consult the non-convergence plot to check what is happening in this regard.
 
 ## calcData['log10RSampleMinFactor']
-For a dwarf galaxy -3 might be too small. You only need something that is a bit smaller than the scale radius usually, -2 or -1 should work well in principle. 
+For a dwarf galaxy -3 or less tends to be too small. You only need something that is a bit smaller than the scale radius usually, -2 or -1 should work well in principle. The smaller this value is, the smaller calcData['adiDeltaTMin'] needs to be to achieve convergence. Rough heuristic is: -1 corresponds to calcData['adiDeltaTMin'] = 10 yr, -2 to 0.1 yr, and -3 to 0.01 yr.
