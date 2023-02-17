@@ -40,7 +40,7 @@ The temperature of ambient photon fields (assumes thermal distribution). The def
 This boolean flag decides whether you want spatial diffusion enabled or not. The default is False, meaning diffusion is considered.
 
 ## diffIndex
-This is the index of the magnetic field power-spectrum. The default value is 1/3 (Kolmogorov turbulence). 
+This is the index of the magnetic field power-spectrum. The default value is 1/3 (Kolmogorov turbulence). Other common values include 1 (Bohm diffusion).
 
 ## diffConstant
 This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1</sup>. The default value is 3 x 10<sup>28</sup> cm<sup>2</sup> s<sup>-1</sup>
