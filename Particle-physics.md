@@ -34,4 +34,4 @@ The WIMP decay rate (s<sup>-1</sup>). You can currently only have **either** cro
 This can be used to point to a folder other than dark_matters/particle_physics for annihilation/decay yield spectra. If unspecified the default is 'dark_matters/particle_physics' directory.
 
 ## decayInput
-This over-rides the assumption that input spectra are for annihilation (stops the use of mx/2 for decay spectra).
+This over-rides the assumption that input spectra are for annihilation (stops the use of mx/2 for decay spectra). The default value is False.
