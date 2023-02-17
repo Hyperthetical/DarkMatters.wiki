@@ -40,10 +40,10 @@ Whether frequencies are chosen with logarithmic or linear sampling. Options are 
 Manually specify the frequencies to be used for the calculations in the form of an array/list. 
 
 ## eSampleNum
-The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 71.
+The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for ADI methods and 50 for Green's.
 
 ## log10RSampleMinFactor
-This sets the minimum sampled radius for all calculations. The value is haloScale multiplied by 10<sup>log10RSampleMinFactor</sup>. The default is -3.
+This sets the minimum sampled radius for all calculations. The value is haloScale multiplied by 10<sup>log10RSampleMinFactor</sup>. The default is -2.
 
 ## eSampleMin
 The minimum sampled energy for WIMP annihilation products. The default is 10<sup>-3</sup> GeV.
@@ -55,7 +55,7 @@ The maximum radius for flux integration when using calcMode = 'flux'. Units of d
 The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngmaxIntegrate **or** calcRmaxIntegrate.
 
 ## rSampleNum
-The number of radial samples used in the calculations. The default is 50 for Green's functions and 70 for ADI. Be careful about reducing this.
+The number of radial samples used in the calculations. The default is 50 for Green's functions and 80 for ADI. Be careful about reducing this.
 
 ## electronMode
 How electron equilibrium distributions are found. The default is 'adi-python' which uses an accelerated ADI solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
@@ -79,7 +79,7 @@ These parameters are used only when electronMode is 'green-c' or 'green-python'
 The number of radial samples used in the Green's function calculations. The default is 61. Be careful about reducing this.
 
 ## eGreenSampleNum
-The number of energy samples used in the Green's function calculations. The default is 201. Be careful about reducing this.
+The number of energy samples used in the Green's function calculations. The default is 401. Be careful about reducing this.
 
 ## electronExecFile
 The path to the c executable when using electronMode = 'green-c'. 
@@ -88,6 +88,6 @@ The path to the c executable when using electronMode = 'green-c'.
 Integer number of threads used for parallel computing of Green's function. Default is 4.
 
 ## numImages
-Integer number of image charges used when electronMode = 'green-c'. Default is 10. 
+Integer number of image charges used when electronMode = 'green-c'. Default is 30. 
 
 
