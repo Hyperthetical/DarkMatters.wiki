@@ -88,6 +88,6 @@ The path to the c executable when using electronMode = 'green-c'.
 Integer number of threads used for parallel computing of Green's function. Default is 4.
 
 ## numImages
-Integer number of image charges used when electronMode = 'green-c'. Default is 30. 
+Integer number of image charges used in Green's functions. Default is 30. 
 
 
