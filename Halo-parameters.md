@@ -1,14 +1,14 @@
 
-# haloData
+# halo_data
 This dictionary stores information on the dark matter density profile. Note that virial properties use the full definition of the contrast parameter.
 
-## haloName
+## halo_name
 The label that will be applied to output files
 
 
-## haloProfile
+## halo_profile
 
-| haloProfile     | Description | Special properties | Formula |
+| halo_profile     | Description | Special properties | Formula |
 | ----------- | ----------- | ----------- | ----------- |
 | 'nfw' | Navarro-Frenk-White | | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-1</sup>(1+r/r<sub>s</sub>)<sup>-2</sup> |
 | 'burkert' | Burkert's profile | | &rho;(r) = &rho;<sub>s</sub>(1+r/r<sub>s</sub>)<sup>-1</sup>(1+(r/r<sub>s</sub>)<sup>2</sup>)<sup>-1</sup> |
@@ -51,7 +51,7 @@ This is the scale on which magnetic field strength and gas density are averaged 
 ## halo_mvir
 The virial mass of the halo, units of mass.
 
-## haloCvir
+## halo_cvir
 Virial concentration. This is defined 
 c<sub>vir</sub> = r<sub>vir</sub>/r<sub>-2</sub>
 where r<sub>-2</sub> is where the logarithmic slope of the density profile is equal to -2. For Burkert halos r<sub>-2</sub> = 1.52 r<sub>s</sub> and for generalised NFW cases r<sub>-2</sub> = (2-&gamma;) r<sub>s</sub>. Note that these relationships are assumed in the code, so be careful if you source data from a paper that defines 
@@ -59,17 +59,17 @@ c<sub>vir</sub> = r<sub>vir</sub>/r<sub>s</sub> and the profile doesn't have r<s
 
 Note that this does not apply to the pseudo-isothermal profile. Here r<sub>s</sub> is the core radius and not r<sub>-2</sub>, this is similar to the cored NFW case. 
 
-## haloWeights
+## halo_weights
 This decides how average magnetic field and gas density are determined. It can take options 'flat' or 'rho'. 'flat' means averages are unweighted. 'rho', on the other hand, uses the halo density profile to weight the average. 
 
-## haloZ
+## halo_z
 The redshift, if unspecified is set to 0
 
-## haloDistance
-The luminosity distance to the halo, units of distance. If unspecified will be computed from haloZ. You **must** specify either haloZ or haloDistance.
+## halo_distance
+The luminosity distance to the halo, units of distance. If unspecified will be computed from halo_z. You **must** specify either halo_z or halo_distance.
 
-## haloJFactor
+## halo_j_factor
 The so-called 'J-factor', units of energy<sup>2</sup> distance<sup>-5</sup>.
 
-## haloDFactor
+## halo_d_factor
 The so-called 'D-factor', units of energy distance<sup>-2</sup>.
