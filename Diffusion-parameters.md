@@ -20,27 +20,27 @@ b(E,r) = b<sub>IC</sub> (E/1 GeV)<sup>2</sup> + b<sub>sync</sub> (E/1 GeV)<sup>2
 
 | Property | Symbol|
 | ----------- | ----------- |
-| photonDensity | u<sub>Ph</sub> |
+| photon_density | u<sub>Ph</sub> |
 
 Note that B(r)and n<sub>e</sub>(r) are replaced by their spatial averages when using Green's function methods.
 
-# diffData
+# diff_data
 This contains the information about the diffusion environment
 
-## diffRmax
+## diff_rmax
 The maximum radius sampled during any calculation. This is used as a boundary condition for the electron solvers (electron density set to zero here). The default is twice the virial radius.
 
-## photonDensity
+## photon_density
 This is the energy density of ambient photon fields for inverse-Compton scattering. Default is 0, this means only the CMB is considered. This parameter only affects the loss function.
 
-## photonTemp
+## photon_temp
 The temperature of ambient photon fields (assumes thermal distribution). The default is 2.7255 K (CMB). This parameter only affects inverse-Compton scattering calculations.
 
-## lossOnly
+## loss_only
 This boolean flag decides whether you want spatial diffusion enabled or not. The default is False, meaning diffusion is considered.
 
-## diffIndex
+## diff_index
 This is the index of the magnetic field power-spectrum. The default value is 1/3 (Kolmogorov turbulence). Other common values include 1 (Bohm diffusion).
 
-## diffConstant
+## diff_constant
 This is the diffusion constant, it has units of distance<sup>2</sup> time<sup>-1</sup>. The default value is 3 x 10<sup>28</sup> cm<sup>2</sup> s<sup>-1</sup>
