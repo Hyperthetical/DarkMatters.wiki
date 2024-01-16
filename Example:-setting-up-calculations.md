@@ -3,7 +3,7 @@ Here we will discuss how to build your input files. We will use yaml for our exa
 # Minimal requirements
 Here we will explore the minimum requirements for input dictionaries
 
-## haloData
+## halo_data
 
 ### Flux or surface brightness
 For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing halo_mvir (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
