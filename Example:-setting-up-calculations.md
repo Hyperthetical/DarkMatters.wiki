@@ -6,54 +6,54 @@ Here we will explore the minimum requirements for input dictionaries
 ## haloData
 
 ### Flux or surface brightness
-For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing haloMvir (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
+For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing halo_mvir (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
 | Category 1 | Category 2|
 | ----------- | ----------- | 
-| haloScale, haloCvir | haloMvir, haloRvir, haloNorm, haloNormRelative |
+| halo_scale | halo_mvir, halo_rvir, halo_norm, halo_norm_relative, halo_cvir |
 
 Additionally, you must specify a luminosity distance (haloDistance) and/or a redshift (haloZ) for the halo.
 
 ### Flux from Jfactor/Dfactor
-The only information you need to specify is haloJFactor or haloDFactor as appropriate
+The only information you need to specify is halo_j_factor or halo_d_factor as appropriate
 
-## gasData and magData
-These specify our gas and magnetic environments. They need to be specified when we use 'radio', 'sgamma', 'gamma', or 'all' calcMode options. You can follow these links to see more about them: [gasData](https://github.com/Hyperthetical/DarkMatters/wiki/Gas-parameters) and [magData](https://github.com/Hyperthetical/DarkMatters/wiki/Magnetic-field-parameters).
+## gas_data and mag_data
+These specify our gas and magnetic environments. They need to be specified when we use 'radio', 'sgamma', 'gamma', or 'all' calc_mode options. You can follow these links to see more about them: [gas_data](https://github.com/Hyperthetical/DarkMatters/wiki/Gas-parameters) and [mag_data](https://github.com/Hyperthetical/DarkMatters/wiki/Magnetic-field-parameters).
 
-## diffData
-This dictionary is needed if you want to have diffusive processes considered. We will use the default values here, more in [diffData](https://github.com/Hyperthetical/DarkMatters/wiki/Diffusion-parameters).
+## diff_data
+This dictionary is needed if you want to have diffusive processes considered. We will use the default values here, more in [diff_data](https://github.com/Hyperthetical/DarkMatters/wiki/Diffusion-parameters).
 
-## calcData
-This dictionary tells DarkMatters what you want it to compute using the other dictionaries. A minimal specification is to provide 'calcMode' (what we calculating), 'freqMode' (what frequency band), 'mWIMP' (a set of WIMP masses to use), and information about what frequencies (in MHz) you want the calculations done at. This last can be done in two ways: the first is manually specify via a list called 'fSampleValues', otherwise provide 'fSampleLimits', 'fSampleNum', and 'fSampleSpacing'. 
+## calc_data
+This dictionary tells DarkMatters what you want it to compute using the other dictionaries. A minimal specification is to provide 'calc_mode' (what we calculating), 'freq_mode' (what frequency band), 'm_wimp' (a set of WIMP masses to use), and information about what frequencies (in MHz) you want the calculations done at. This last can be done in two ways: the first is manually specify via a list called 'f_sample_values', otherwise provide 'f_sample_limits', 'f_sample_num', and 'f_sample_spacing'. 
 
-Finally, if 'calcMode' is set to 'flux', you must provide either 'calcRmaxIntegrate' or 'calcAngmaxIntegrate' to specify the radius you want to integrate the flux out to.
+Finally, if 'calc_mode' is set to 'flux', you must provide either 'calc_rmax_integrate' or 'calc_angmax_integrate' to specify the radius you want to integrate the flux out to.
 
-More info can be found here: [calcData](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
+More info can be found here: [calc_data](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
 
-## partData
-The particle physics information. This requires only two pieces of information: 'partModel' and 'emModel'. See [partData](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-physics).
+## part_data
+The particle physics information. This requires only two pieces of information: 'part_model' and 'em_model'. See [part_data](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-physics).
 
 
 # Specifying our dictionaries
 
 An input file can contain as many or as few of the dictionaries as you want. If we want to build a halo we can write the following into `example.yaml` 
 
-    haloData:
-      haloName: "example"
-      haloNorm: 5.e+7
-      haloScale: 0.001
-      haloDistance: 5.0  
+    halo_data:
+      halo_name: "example"
+      halo_norm: 5.e+7
+      halo_scale: 0.001
+      halo_distance: 5.0  
 
 An issue has arisen, what are the units of the specified quantities? Well we can use the following format to specify these
 
-    haloData:
-      haloName: "example"
-      haloNorm: 
+    halo_data:
+      halo_name: "example"
+      halo_norm: 
         value: 5.e+7
         unit: "Msun/kpc^3"
-      haloScale: 
+      halo_scale: 
         value: 0.001
         unit: "Mpc"
-      haloDistance: 
+      halo_distance: 
         value: 5.0
         unit: "kpc" 
 
@@ -63,106 +63,106 @@ Note that the unit string must be in an astropy format.
 
 The simplest calculation we can do with this is primary gamma-rays. We need particle physics first and foremost, here we will use a WIMP decaying into tau-leptons   
 
-    partData:
-      partModel: "tautau"
-      emModel: "decay"
+    part_data:
+      part_model: "tautau"
+      em_model: "decay"
 
 Now, let's say we want to determine the integrated gamma-ray flux within 10 kpc of the halo centre for a 100 GeV WIMP. I will specify a log-spaced frequency range that should encapsulate all the emissions. 
  
-    calcData:
-      calcMode: "flux"
-      freqMode: "pgamma"
-      mWIMP:
+    calc_data:
+      calc_mode: "flux"
+      freq_mode: "pgamma"
+      m_wimp:
         value:
           - 100
         unit: "GeV"
-      fSampleLimits:
+      f_sample_limits:
         value:
           - 1.e+14
           - 1.e+21
         unit: "MHz"
-      fSampleNum: 70
-      fSampleSpacing: "log"
-      calcRmaxIntegrate:
+      f_sample_num: 70
+      f_sample_spacing: "log"
+      calc_rmax_integrate:
         value: 10.0
         unit: "kpc"
 
-This file could now be fed into the dark_matters.input.readInputFile method, which will output all the needed dictionaries.
+This file could now be fed into the dark_matters.input.read_input_file method, which will output all the needed dictionaries.
 
 # Another example
 
 Let's get more complicated. How about a radio calculation? This time we can use a real target: the Segue I dwarf galaxy. We will source our halo and magnetic field values from [1507.03589](https://arxiv.org/abs/1507.03589) (also summarised in Table 2 of [1705.09384](https://arxiv.org/abs/1705.09384)). We will now start to populate an input file `segue_1.yaml`  
 
-    haloData:
-      haloName: "segue1"
-      haloProfile: "einasto"
-      haloIndex: 0.3333
-      haloNorm: 
+    halo_data:
+      halo_name: "segue1"
+      halo_profile: "einasto"
+      halo_index: 0.3333
+      halo_norm: 
         value: 1.738e+8
         unit: "Msun/kpc^3"
-      haloScale: 
+      halo_scale: 
         value: 0.15
         unit: "kpc"
-      haloDistance: 
+      halo_distance: 
         value: 23.0
         unit: "kpc" 
 
-    magData:
-      magProfile: "flat"
-      magNorm: 
+    mag_data:
+      mag_profile: "flat"
+      mag_norm: 
         value: 2.e-6
         unit: "gauss"
 
-    gasData:
-      gasProfile: "exp"
-      gasNorm: 
+    gas_data:
+      gas_profile: "exp"
+      gas_norm: 
         value: 1.e-4
         unit: "1/cm^3"
-      gasScale: 
+      gas_scale: 
         value: 38.0
         unit: "pc" 
      
-    diffData:
-      diffIndex: 0.7
-      diffRmax:
+    diff_data:
+      diff_index: 0.7
+      diff_rmax:
         value: 1.6
         unit: "kpc"
-      diffConstant:
+      diff_constant:
         value: 3.0e+26
         unit: "cm^2/s"
 
 For the gas data we use [1007.4198](https://arxiv.org/abs/1007.4198). We will use a WIMP annihilating into b-quarks model  
 
-    partData:
-      partModel: "bb"
-      emModel: "annihilation"
+    part_data:
+      part_model: "bb"
+      em_model: "annihilation"
 
 Finally, we need calculation parameters. Say I want an integrated flux within 4 degrees (to match [1507.03589](https://arxiv.org/abs/1507.03589)) at radio frequencies using WIMP masses 10, 100 , and 1000 GeV. I will use 40 frequency samples, log-spaced between 50 MHz and 20 GHz. I will use the python calculation mode. The simplest form we can specify looks like this
  
-    calcData:
-      calcMode: "flux"
-      freqMode: "radio"
-      mWIMP:
+    calc_data:
+      calc_mode: "flux"
+      freq_mode: "radio"
+      m_wimp:
         value:
           - 10
           - 100
           - 1000
         unit: "GeV"
-      fSampleLimits:
+      f_sample_limits:
         value:
           - 5.e+1
           - 2.e+4
         unit: "MHz"
-      fSampleNum: 40
-      fSampleSpacing: "log"
-      calcAngmaxIntegrate:
+      f_sample_num: 40
+      f_sample_spacing: "log"
+      calc_angmax_integrate:
         value: 4
         unit: "degree"
-      adiDeltaTMin:
+      adi_delta_t_min:
         value: 0.1
         unit: "yr"
 
-Note that for this dwarf-galaxy halo I need to specify `calcData['adiDeltaTMin'] = 0.1` (unit is years) to avoid convergence issues with default parameters (see [here](https://github.com/Hyperthetical/DarkMatters/wiki/ADI-parameters-and-convergence) for details).
+Note that for this dwarf-galaxy halo I need to specify `calc_data['adi_delta_t_min'] = 0.1` (unit is years) to avoid convergence issues with default parameters (see [here](https://github.com/Hyperthetical/DarkMatters/wiki/ADI-parameters-and-convergence) for details).
 
 You can use your results to find some constraints on the cross section. To do this note that [1507.03589](https://arxiv.org/abs/1507.03589) find the flux within 4 degrees must be less than 0.57 Jy at 1.4 GHz. To get a simple 95% upper-limit we can do that following
 
