@@ -10,7 +10,7 @@ This specifies your final output calculated quantity, options are
 | ----------- | ----------- | ----------- | 
 | flux | Integrated flux | calc_rmax_integrate **or** calc_angmax_integrate |
 | sb | Surface brightness | |
-| jflux | Flux from a J/D-factor | halo_jfactor or halo_dfactor |
+| jflux | Flux from a J/D-factor | halo_j_factor or halo_d_factor |
 
 ## freq_mode
 The kind of output you want in terms of spectral bands
