@@ -13,42 +13,42 @@ The label that will be applied to output files
 | 'nfw' | Navarro-Frenk-White | | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-1</sup>(1+r/r<sub>s</sub>)<sup>-2</sup> |
 | 'burkert' | Burkert's profile | | &rho;(r) = &rho;<sub>s</sub>(1+r/r<sub>s</sub>)<sup>-1</sup>(1+(r/r<sub>s</sub>)<sup>2</sup>)<sup>-1</sup> |
 | 'isothermal' | Pseudo-isothermal sphere | | &rho;(r) = &rho;<sub>s</sub>(1+(r/r<sub>s</sub>)<sup>2</sup>)<sup>-1</sup> |
-| 'gnfw' | Generalised NFW | haloIndex | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
-| 'einasto' | Einasto's profile | haloIndex | &rho;(r) = &rho;<sub>s</sub> e<sup>(-2/&alpha;((r/r<sub>s</sub>)<sup>&alpha;</sup>-1)) |
-| 'cgnfw' | A cored gNFW profile | haloIndex, haloCoreScale | &rho;(r) = &rho;<sub>s</sub>((r+r<sub>c</sub>)/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
+| 'gnfw' | Generalised NFW | halo_index | &rho;(r) = &rho;<sub>s</sub>(r/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
+| 'einasto' | Einasto's profile | halo_index | &rho;(r) = &rho;<sub>s</sub> e<sup>(-2/&alpha;((r/r<sub>s</sub>)<sup>&alpha;</sup>-1)) |
+| 'cgnfw' | A cored gNFW profile | halo_index, halo_core_scale | &rho;(r) = &rho;<sub>s</sub>((r+r<sub>c</sub>)/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
 
 
 
 ### Required parameters
-All halo profiles require some information. haloNorm/haloNormRelative and haloScale are sufficient to define the whole profile. Otherwise you can supply only haloMvir or haloRvir, and haloScale. 
+All halo profiles require some information. halo_norm/halo_norm_relative and halo_scale are sufficient to define the whole profile. Otherwise you can supply only halo_mvir or halo_rvir, and halo_scale. 
 
 | Property | Symbol|
 | ----------- | ----------- |
-| haloNorm | &rho;<sub>s</sub> |
-| haloScale | r<sub>s</sub> |
-| haloIndex | &alpha; (Einasto) |
-| haloIndex | &gamma; (gNFW) |
-| haloCoreScale | r<sub>c</sub> |
+| halo_norm | &rho;<sub>s</sub> |
+| halo_scale | r<sub>s</sub> |
+| halo_index | &alpha; (Einasto) |
+| halo_index | &gamma; (gNFW) |
+| halo_core_scale | r<sub>c</sub> |
 
-## haloNorm and haloNormRelative
-Density profile normalisation. haloNorm has units of mass distance<sup>-3</sup>, whereas haloNormRelative is just haloNorm divided by the critical density. 
+## halo_norm and halo_norm_relative
+Density profile normalisation. halo_norm has units of mass distance<sup>-3</sup>, whereas halo_norm_relative is just halo_norm divided by the critical density. 
 
-## haloScale
+## halo_scale
 The characteristic length scale for the profile. This has units of distance.
 
-## haloIndex
-This parameter acts like gnfw index or the Einasto alpha parameter (depends on haloProfile choice).
+## halo_index
+This parameter acts like gnfw index or the Einasto alpha parameter (depends on halo_profile choice).
 
-## haloCoreScale
+## halo_core_scale
 This is currently only used to specify the size of the core in the cgnfw profile. This has units of distance.
 
-## haloRvir
+## halo_rvir
 This is the virial radius of the halo, it has units of distance.
 
-## greenAveragingScale
-This is the scale on which magnetic field strength and gas density are averaged when using Green's function calculations. Units of distance. Defaults to haloScale.
+## green_averaging_scale
+This is the scale on which magnetic field strength and gas density are averaged when using Green's function calculations. Units of distance. Defaults to halo_scale.
 
-## haloMvir
+## halo_mvir
 The virial mass of the halo, units of mass.
 
 ## haloCvir
