@@ -1,9 +1,9 @@
-Here we will list all the possible parameters of the calcData dictionary.
+Here we will list all the possible parameters of the calc_data dictionary.
 
 # General parameters
 First we will specify the general parameters and then use sub-sections for parameters that apply only to certain calculation methods.
 
-## calcMode
+## calc_mode
 This specifies your final output calculated quantity, options are
 
 | calcMode     | Description | Needed values |
