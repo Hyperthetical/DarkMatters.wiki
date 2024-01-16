@@ -3,8 +3,8 @@ D(E,r) = D<sub>0</sub> (E/1 GeV)<sup>&delta;</sup> (B(r)/B(0))<sup>-&delta;</sup
 
 | Property | Symbol|
 | ----------- | ----------- |
-| diffConstant | D<sub>0</sub> |
-| diffIndex | &delta; |
+| diff_constant | D<sub>0</sub> |
+| diff_index | &delta; |
 
 Note that the magnetic field spatial dependency is neglected when using Green's function methods.
 
