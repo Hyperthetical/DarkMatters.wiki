@@ -1,5 +1,5 @@
 
-# magdData
+# mag_data
 This dictionary stores the magnetic field information for your target halo.
 
 ## mag_profile
