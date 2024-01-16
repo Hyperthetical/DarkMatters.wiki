@@ -6,13 +6,13 @@ First we will specify the general parameters and then use sub-sections for param
 ## calc_mode
 This specifies your final output calculated quantity, options are
 
-| calcMode     | Description | Needed values |
+| calc_mode     | Description | Needed values |
 | ----------- | ----------- | ----------- | 
-| flux | Integrated flux | calcRmaxIntegrate **or** calcAngmaxIntegrate |
+| flux | Integrated flux | calc_rmax_integrate **or** calc_angmax_integrate |
 | sb | Surface brightness | |
-| jflux | Flux from a J/D-factor | haloJFactor or haloDFactor |
+| jflux | Flux from a J/D-factor | halo_jfactor or halo_dfactor |
 
-## freqMode
+## freq_mode
 The kind of output you want in terms of spectral bands
 
 | freqMode     | Description |
@@ -24,70 +24,70 @@ The kind of output you want in terms of spectral bands
 | all | Uses radio, sgamma, and pgamma |
 | neutrinos_x | Neutrinos, x can be 'mu', 'e', or 'tau' |
 
-## mWIMP
+## m_wimp
 This is the set of masses you want your calculations done for. This can be specified as an array/list. The units are energy.
 
-## fSampleNum
+## f_sample_num
 The number of frequencies you want your results calculated at
 
-## fSampleLimits
+## f_sample_limits
 The maximum and minimum frequencies for your calculation. Specified as a two-element list/array.
 
-## fSampleSpacing
+## f_sample_spacing
 Whether frequencies are chosen with logarithmic or linear sampling. Options are 'lin' and 'log'. The default is 'log'.
 
-## fSampleValues
+## f_sample_values
 Manually specify the frequencies to be used for the calculations in the form of an array/list. 
 
-## eSampleNum
+## e_sample_num
 The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for ADI methods and 50 for Green's.
 
-## log10RSampleMinFactor
-This sets the minimum sampled radius for all calculations. The value is haloScale multiplied by 10<sup>log10RSampleMinFactor</sup>. The default is -2.
+## log10_r_sample_min_factor
+This sets the minimum sampled radius for all calculations. The value is halo_scale multiplied by 10<sup>log10_r_sample_min_factor</sup>. The default is -2.
 
-## eSampleMin
+## e_sample_min
 The minimum sampled energy for WIMP annihilation products. The default is 10<sup>-3</sup> GeV.
 
-## calcRmaxIntegrate
-The maximum radius for flux integration when using calcMode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
+## calc_rmax_integrate
+The maximum radius for flux integration when using calc_mode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
-## calcAngmaxIntegrate
-The maximum radius for flux integration (in the form of an angular radius) when using calcMode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calcAngmaxIntegrate **or** calcRmaxIntegrate.
+## calc_angmax_integrate
+The maximum radius for flux integration (in the form of an angular radius) when using calc_mode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calc_angmax_integrate **or** calc_rmax_integrate.
 
-## rSampleNum
+## r_sample_num
 The number of radial samples used in the calculations. The default is 50 for Green's functions and 80 for ADI. Be careful about reducing this.
 
-## electronMode
+## electron_mode
 How electron equilibrium distributions are found. The default is 'adi-python' which uses an accelerated ADI solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
 
 # ADI parameters
-These parameters are used only when electronMode is 'adi-python'
+These parameters are used only when electron_mode is 'adi-python'
 
-## adiMaxSteps
+## adi_max_steps
 The maximum number of iterations per time-step for the ADI method. The default is 100.
 
-## adiDeltaTMin
+## adi_delta_t_min
 The minimum time-step used in the ADI method. The default is 10 years.
 
-## adiDeltaTi
+## adi_delta_ti
 The initial time-step for the ADI method. The default is 10<sup>9</sup> years.
 
 # Green's function parameters
-These parameters are used only when electronMode is 'green-c' or 'green-python'
+These parameters are used only when electron_mode is 'green-c' or 'green-python'
 
-## rGreenSampleNum
+## r_green_sample_num
 The number of radial samples used in the Green's function calculations. The default is 61. Be careful about reducing this.
 
-## eGreenSampleNum
+## e_green_sample_num
 The number of energy samples used in the Green's function calculations. The default is 401. Be careful about reducing this.
 
-## electronExecFile
-The path to the c executable when using electronMode = 'green-c'. 
+## electron_exec_file
+The path to the c executable when using electron_mode = 'green-c'. 
 
-## numThreads
+## num_threads
 Integer number of threads used for parallel computing of Green's function. Default is 4.
 
-## numImages
+## num_images
 Integer number of image charges used in Green's functions. Default is 30. 
 
 
