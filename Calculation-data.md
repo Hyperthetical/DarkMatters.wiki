@@ -8,9 +8,9 @@ This specifies your final output calculated quantity, options are
 
 | calc_mode     | Description | Needed values |
 | ----------- | ----------- | ----------- | 
-| flux | Integrated flux | calc_rmax_integrate **or** calc_angmax_integrate |
+| flux | Integrated flux | rmax_integrate **or** angmax_integrate |
 | sb | Surface brightness | |
-| jflux | Flux from a J/D-factor | halo_j_factor or halo_d_factor |
+| jflux | Flux from a J/D-factor | j_factor/d_factor |
 
 ## freq_mode
 The kind of output you want in terms of spectral bands
@@ -48,11 +48,11 @@ This sets the minimum sampled radius for all calculations. The value is halo_sca
 ## e_sample_min
 The minimum sampled energy for WIMP annihilation products. The default is 10<sup>-3</sup> GeV.
 
-## calc_rmax_integrate
-The maximum radius for flux integration when using calc_mode = 'flux'. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
+## rmax_integrate
+The maximum radius for flux integration when using calc_mode = 'flux', or 'jflux if the J/D-factor is unspecified. Units of distance. To use the virial radius simply enter either -1 or "Rvir" as the value of this property.
 
-## calc_angmax_integrate
-The maximum radius for flux integration (in the form of an angular radius) when using calc_mode = 'flux'. Units of angle (default unit is arcminutes). You can only specify **either** calc_angmax_integrate **or** calc_rmax_integrate.
+## angmax_integrate
+The maximum radius for flux integration (in the form of an angular radius) when using calc_mode = 'flux', or 'jflux if the J/D-factor is unspecified. Units of angle (default unit is arcminutes). You can only specify **either** angmax_integrate **or** rmax_integrate.
 
 ## r_sample_num
 The number of radial samples used in the calculations. The default is 50 for Green's functions and 80 for ADI. Be careful about reducing this.
