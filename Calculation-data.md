@@ -43,7 +43,7 @@ Manually specify the frequencies to be used for the calculations in the form of 
 The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for ADI methods and 50 for Green's.
 
 ## log10_r_sample_min_factor
-This sets the minimum sampled radius for all calculations. The value is halo_scale multiplied by 10<sup>log10_r_sample_min_factor</sup>. The default is -2.
+This sets the minimum sampled radius for all calculations. The value is scale (from halo_data) multiplied by 10<sup>log10_r_sample_min_factor</sup>. The default is -2.
 
 ## e_sample_min
 The minimum sampled energy for WIMP annihilation products. The default is 10<sup>-3</sup> GeV.
