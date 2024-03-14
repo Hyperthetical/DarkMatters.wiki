@@ -5,7 +5,7 @@ This dictionary stores the cosmology parameters
 The matter fraction of the critical density at z = 0. Defaults to 0.3089
 
 ## omega_l
-The &Lambda fraction of the critical density at z = 0. Defaults to 0.6911.
+The &Lambda; fraction of the critical density at z = 0. Defaults to 0.6911.
 
 ## h
 The reduced Hubble constant h = H0/(100 km s^-1 Mpc^-1). Defaults to 0.6774.
