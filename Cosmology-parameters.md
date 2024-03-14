@@ -1,4 +1,4 @@
-# cosmoData
+# cosmo_data
 This dictionary stores the cosmology parameters
 
 ## omega_m
