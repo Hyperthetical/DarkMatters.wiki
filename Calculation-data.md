@@ -60,6 +60,9 @@ The number of radial samples used in the calculations. The default is 50 for Gre
 ## electron_mode
 How electron equilibrium distributions are found. The default is 'adi-python' which uses an accelerated ADI solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
 
+## out_cgs
+A flag to determine whether the final results use Jy or erg cm<sup>-2</sup> s<sup>-1</sup> instead (if set to True). The default is False.
+
 # ADI parameters
 These parameters are used only when electron_mode is 'adi-python'
 
