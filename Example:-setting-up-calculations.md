@@ -168,4 +168,6 @@ You can use your results to find some constraints on the cross section. To do th
 
   upper-limit = 2*0.57/(DM flux at 1.4 GHz)
 
+You would then multiply `upper-limit` by the cross-section value used (10<sup>-26</sup> cm<sup>3</sup> s<sup>-1</sup> by default)
+
 See the Coma example and the Wiki pages on [running](https://github.com/Hyperthetical/DarkMatters/wiki/Running-DarkMatters) and [using the output](https://github.com/Hyperthetical/DarkMatters/wiki/Using-DarkMatters-output) of DarkMatters for how to get the flux.
