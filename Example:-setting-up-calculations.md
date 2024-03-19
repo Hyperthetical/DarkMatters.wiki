@@ -25,7 +25,7 @@ This dictionary is needed if you want to have diffusive processes considered. We
 ## calc_data
 This dictionary tells DarkMatters what you want it to compute using the other dictionaries. A minimal specification is to provide 'calc_mode' (what we calculating), 'freq_mode' (what frequency band), 'm_wimp' (a set of WIMP masses to use), and information about what frequencies (in MHz) you want the calculations done at. This last can be done in two ways: the first is manually specify via a list called 'f_sample_values', otherwise provide 'f_sample_limits', 'f_sample_num', and 'f_sample_spacing'. 
 
-Finally, if 'calc_mode' is set to 'flux', you must provide either 'calc_rmax_integrate' or 'calc_angmax_integrate' to specify the radius you want to integrate the flux out to.
+Finally, if 'calc_mode' is set to 'flux', you must provide either 'rmax_integrate' or 'angmax_integrate' to specify the radius you want to integrate the flux out to.
 
 More info can be found here: [calc_data](https://github.com/Hyperthetical/DarkMatters/wiki/Calculation-data).
 
