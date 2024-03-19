@@ -31,13 +31,13 @@ This is the set of masses you want your calculations done for. This can be speci
 The number of frequencies you want your results calculated at
 
 ## f_sample_limits
-The maximum and minimum frequencies for your calculation. Specified as a two-element list/array.
+The maximum and minimum frequencies for your calculation. Specified as a two-element list/array. These can be specified in frequency or energy units.
 
 ## f_sample_spacing
 Whether frequencies are chosen with logarithmic or linear sampling. Options are 'lin' and 'log'. The default is 'log'.
 
 ## f_sample_values
-Manually specify the frequencies to be used for the calculations in the form of an array/list. 
+Manually specify the frequencies to be used for the calculations in the form of an array/list. These can be specified in frequency or energy units.
 
 ## e_sample_num
 The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for ADI methods and 50 for Green's.
