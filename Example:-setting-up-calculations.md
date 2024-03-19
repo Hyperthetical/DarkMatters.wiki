@@ -78,16 +78,16 @@ Now, let's say we want to determine the integrated gamma-ray flux within 10 kpc 
         unit: "GeV"
       f_sample_limits:
         value:
-          - 1.e+14
-          - 1.e+21
-        unit: "MHz"
+          - 1.e-5
+          - 1.e+2
+        unit: "GeV"
       f_sample_num: 70
       f_sample_spacing: "log"
       rmax_integrate:
         value: 10.0
         unit: "kpc"
 
-This file could now be fed into the dark_matters.input.read_input_file method, which will output all the needed dictionaries.
+This file could now be fed into the dark_matters.input.read_input_file method, which will output all the needed dictionaries. Note that I can specify my frequencies in energy units and have them converted internally.
 
 # Another example
 
