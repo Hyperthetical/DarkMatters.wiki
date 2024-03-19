@@ -6,7 +6,7 @@ Here we will explore the minimum requirements for input dictionaries
 ## halo_data
 
 ### Flux or surface brightness
-For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing halo_mvir (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
+For these cases you need to specify enough information to characterise the halo density profile. The minimum is just providing 'mvir' (the virial mass) and everything else will be inferred from numerical fitting functions. Otherwise you can specify two pieces of information, one from each of the categories below
 | Category 1 | Category 2|
 | ----------- | ----------- | 
 | scale | mvir, rvir, rho_norm, rho_norm_relative, cvir |
