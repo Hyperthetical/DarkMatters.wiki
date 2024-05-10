@@ -33,3 +33,6 @@ This maybe need to be larger than the default (2e9 yr). If ADI convergence is an
 
 ## calc_data['log10_r_sample_min_factor']
 For a dwarf galaxy -3 or less tends to be too small. You only need something that is a bit smaller than the scale radius usually, -2 or -1 should work well in principle. The smaller this value is, the smaller calc_data['adi_delta_t_min'] needs to be to achieve convergence. Rough heuristic is: -1 corresponds to calc_data['adi_delta_t_min'] = 10 yr, -2 to 0.1 yr, and -3 to 0.01 yr.
+
+## diff_data['diff_rmax']
+This parameter is the boundary condition for your diffusion solution. In small structures the magnetic field falls off on small scales, this means the diffusion function D(E,r) grows enormously on similar scales. This prevents numerical convergence. So, if your convergence diagnostic shows a sudden problem at larger radii (for all energies) then this effect is to blame. The solution here is to choose a smaller diff_rmax. In dwarf galaxies you can use the tidal radius or 5*halo_data['rs']. 
