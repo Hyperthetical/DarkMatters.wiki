@@ -40,7 +40,7 @@ Whether frequencies are chosen with logarithmic or linear sampling. Options are 
 Manually specify the frequencies to be used for the calculations in the form of an array/list. These can be specified in frequency or energy units.
 
 ## e_sample_num
-The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for ADI methods and 50 for Green's.
+The number of energies you want for the yield spectra from WIMP annihilation/decay. The default is 80 for OS methods and 50 for Green's.
 
 ## log10_r_sample_min_factor
 This sets the minimum sampled radius for all calculations. The value is scale (from halo_data) multiplied by 10<sup>log10_r_sample_min_factor</sup>. The default is -2.
@@ -55,25 +55,25 @@ The maximum radius for flux integration when using calc_mode = 'flux', or 'jflux
 The maximum radius for flux integration (in the form of an angular radius) when using calc_mode = 'flux', or 'jflux if the J/D-factor is unspecified. Units of angle (default unit is arcminutes). You can only specify **either** angmax_integrate **or** rmax_integrate.
 
 ## r_sample_num
-The number of radial samples used in the calculations. The default is 50 for Green's functions and 80 for ADI. Be careful about reducing this.
+The number of radial samples used in the calculations. The default is 50 for Green's functions and 80 for OS. Be careful about reducing this.
 
 ## electron_mode
-How electron equilibrium distributions are found. The default is 'adi-python' which uses an accelerated ADI solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
+How electron equilibrium distributions are found. The default is 'os-python' which uses an accelerated OS solver. Either 'green-c' or 'green-python' can be used for a Green's function approach. 
 
 ## out_cgs
 A flag to determine whether the final results use Jy or erg cm<sup>-2</sup> s<sup>-1</sup> instead (if set to True). The default is False.
 
-# ADI parameters
-These parameters are used only when electron_mode is 'adi-python'
+# OS parameters
+These parameters are used only when electron_mode is 'os-python'
 
-## adi_max_steps
-The maximum number of iterations per time-step for the ADI method. The default is 100.
+## os_max_steps
+The maximum number of iterations per time-step for the OS method. The default is 100.
 
-## adi_delta_t_min
-The minimum time-step used in the ADI method. The default is 10 years.
+## os_delta_t_min
+The minimum time-step used in the OS method. The default is 10 years.
 
-## adi_delta_ti
-The initial time-step for the ADI method. The default is 10<sup>9</sup> years.
+## os_delta_ti
+The initial time-step for the OS method. The default is 10<sup>9</sup> years.
 
 # Green's function parameters
 These parameters are used only when electron_mode is 'green-c' or 'green-python'
