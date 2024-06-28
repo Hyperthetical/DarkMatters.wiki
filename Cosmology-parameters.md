@@ -16,6 +16,6 @@ This string decides how the virial concentration is calculated (if unspecified i
 | cvir_mode | Description |
 | ----------- | ----------- |
 | p12 | cvir from 1104.5130 (converted from c200 following 1005.0411) |
-| munoz_2010 | cvir from 1007.0438 |
+| munoz_2011 | cvir from 1007.0438 |
 | cpu_2006 | cvir from astro-ph/0507575 |
 | bullock_2001 | cvir from astro-ph/9908159 |
