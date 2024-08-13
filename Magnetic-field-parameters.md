@@ -2,10 +2,10 @@
 # mag_data
 This dictionary stores the magnetic field information for your target halo.
 
-## mag_profile
+## profile
 This is a label specifying the density profile model for the gas. If unspecified this will default to 'flat'. 
 
-| mag_profile     | Description | Required properties | Formula |
+| profile     | Description | Required properties | Formula |
 | ----------- | ----------- | ----------- | ----------- |
 | 'flat' | Flat profile | mag_norm | B(r) = B<sub>0</sub> |
 | 'powerlaw' | Power-law profile | mag_norm, index, scale | B<sub>e</sub>(r) = B<sub>0</sub> (r/r<sub>b</sub>)<sup>&beta;<sub>b</sub></sup> |
