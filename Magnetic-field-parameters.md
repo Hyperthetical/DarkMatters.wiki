@@ -23,6 +23,8 @@ This is a label specifying the density profile model for the gas. If unspecified
 | index | &beta;<sub>b</sub> (beta) |
 | index2 | &beta;<sub>b,2</sub> (double-beta) |
 
+For information on using your own custom profiles see [Custom spatial profiles](https://github.com/Hyperthetical/DarkMatters/wiki/Custom-spatial-profiles).
+
 ## mag_norm and mag_norm2
 These are the normalisation constants for your magnetic field profile. They have units of gauss or tesla. mag_norm2 is only used for the 'doublebeta' profile.
 
