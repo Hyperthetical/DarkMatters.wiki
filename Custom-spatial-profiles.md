@@ -23,83 +23,99 @@ Thus, we need only add a new case if we wish to add a new profile. Reuse the exi
 # Adding required parameters
 In the file `dark_matters\config\mag_field_profiles.yaml` we see the following:
 
-  beta:
-  - mag_norm
-  - scale
-  - index
-  doublebeta:
-  - mag_norm
-  - scale
-  - index
-  - mag_norm2
-  - scale2
-  - index2
-  exp:
-  - scale
-  - mag_norm
-  flat:
-  - mag_norm
-  m31:
-  - scale
-  - mag_norm
-  pl:
-  - scale
-  - index
-  - mag_norm
+    beta:
+    - mag_norm
+    - scale
+    - index
+    doublebeta:
+    - mag_norm
+    - scale
+    - index
+    - mag_norm2
+    - scale2
+    - index2
+    exp:
+    - scale
+    - mag_norm
+    flat:
+    - mag_norm
+    m31:
+    - scale
+    - mag_norm
+    pl:
+    - scale
+    - index
+    - mag_norm
 
-To this we add our new profile name and list its required parameters.
+
+
+To this we add our new profile name and list its required parameters, i.e.
+
+    my_profile:
+    - scale
+    - mag_norm
+    - new_parameter
+    - index
 
 # Adding parameter units 
 **If you didn't add added any new parameters then you don't need to do this step. **
+**You can also skip this if you don't want DarkMatters to do any unit conversions for you**
+
 In the file `dark_matters\config\quantities.yaml` we find all the dimensionful parameters categorised by their unit type. 
 
-  angle:
-  - angmax_integrate
-  density:
-  - rho_norm
-  distance:
-  - distance
-  - scale
-  - rvir
-  - scale2
-  - rmax_integrate
-  - diff_rmax
-  - coherence_scale
-  - core_scale
-  - green_averaging_scale
-  - truncation_scale
-  time:
-  - adi_delta_ti
-  - adi_delta_t_min
-  energy:
-  - m_wimp
-  - e_sample_min
-  frequency:
-  - f_sample_limits
-  - f_sample_values
-  j_factor:
-  - j_factor
-  d_factor:
-  - d_factor
-  magnetic:
-  - mag_norm
-  - mag_norm2
-  - mag_field_average
-  mass:
-  - mvir
-  num_density:
-  - gas_norm
-  - gas_norm2
-  - gas_average_density
-  energy_density:
-  - photon_density
-  diff_constant:
-  - diff_constant
-  cross_section:
-  - cross_section
-  decay_rate:
-  - decay_rate
-  temperature:
-  - photon_temp
+    angle:
+    - angmax_integrate
+    density:
+    - rho_norm
+    distance:
+    - distance
+    - scale
+    - rvir
+    - scale2
+    - rmax_integrate
+    - diff_rmax
+    - coherence_scale
+    - core_scale
+    - green_averaging_scale
+    - truncation_scale
+    time:
+    - adi_delta_ti
+    - adi_delta_t_min
+    energy:
+    - m_wimp
+    - e_sample_min
+    frequency:
+    - f_sample_limits
+    - f_sample_values
+    j_factor:
+    - j_factor
+    d_factor:
+    - d_factor
+    magnetic:
+    - mag_norm
+    - mag_norm2
+    - mag_field_average
+    mass:
+    - mvir
+    num_density:
+    - gas_norm
+    - gas_norm2
+    - gas_average_density
+    energy_density:
+    - photon_density
+    diff_constant:
+    - diff_constant
+    cross_section:
+    - cross_section
+    decay_rate:
+    - decay_rate
+    temperature:
+    - photon_temp
 
-We can thus add any newly introduced parameters under the appropriate category.
+We can thus add any newly introduced parameters under the appropriate category. If `new_parameter` was an energy density we could do this via editing 
+
+    energy_density:
+    - photon_density
+    - new_parameter
+
+** Be careful: this will result in the input values being converted into DarkMatters own internal units, just skip adding parameters to `quantities.yaml` to avoid any unit conversions**
