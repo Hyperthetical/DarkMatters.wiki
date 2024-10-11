@@ -4,9 +4,9 @@ Here we will discuss how files that detail the particle yield per WIMP annihilat
 | -------- | -------- | -------- |
 | mass (GeV) | log10(E/mass) | dN/dlog10(E/mass) |
 
-For custom models the file name is structured as follows: 'partModel_AtProduction_x.dat', where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau' (these being the final state particles of interest). 
+For custom models the file name is structured as follows: `partModel_AtProduction_x.dat`, where x can be 'positrons', 'gammas', 'neutrinos_e', 'neutrinos_mu, or 'neutrinos_tau' (these being the final state particles of interest). 
 
-For instance, if I have a file called 'dark_custard_AtProduction_positrons.dat' this corresponds to partModel = 'dark_custard' and the file contains the positron yields from annihilation/decay. 
+For instance, if I have a file called `dark_custard_AtProduction_positrons.dat` this corresponds to `partModel = dark_custard` and the file contains the positron yields from annihilation/decay. 
 
 Note that the code assumes the input files are for annihilation and uses half the specified WIMP mass to get the yields for decay from the same tables. 
 
