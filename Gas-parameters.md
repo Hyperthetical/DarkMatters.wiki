@@ -21,6 +21,8 @@ This is a label specifying the density profile model for the gas. If unspecified
 | index | &beta;<sub>e</sub> (beta) |
 | index2 | &beta;<sub>e,2</sub> (double-beta) |
 
+For information on using your own custom profiles see [Custom spatial profiles](https://github.com/Hyperthetical/DarkMatters/wiki/Custom-spatial-profiles).
+
 ## gas_norm and gas_norm2
 These are the normalisation constants for your gas density profile. They have units of distance<sup>-3</sup>. gas_norm2 is only used for the 'doublebeta' profile.
 
