@@ -30,9 +30,9 @@ We use the fully specified method
 It requires all the dictionaries as parameters and has two optional arguments. Now out_data will be a dictionary containing a full set of all DarkMatters dictionaries, with a populated dictionary in `out_data['calc_data']['results']`.
 
 ## over_write_electrons
-If this is True then any existing data in `calc_data['results']['electron_data']` is over-written. If False, then only missing values will be filled in.
+If this is True then any existing data in `data_sets['calc_data']['results']['electron_data']` is over-written. If False, then only missing values will be filled in.
 
 ## clear
-This can be either 'all', 'observables', or 'final'. For 'all', all entries in `calc_data['results']` are cleared out before calculations are done. For 'observables', everything in `calc_data['results']` is cleared except `calc_data['results']['electron_data']`. Finally, with 'final', only `calc_data['results']['final_data']` is cleared.
+This can be either 'all', 'observables', or 'final'. For 'all', all entries in `data_sets['calc_data']['results']` are cleared out before calculations are done. For 'observables', everything in `data_sets['calc_data']['results']` is cleared except `data_sets['calc_data']['results']['electron_data']`. Finally, with 'final', only `data_sets['calc_data']['results']['final_data']` is cleared.
 
 The point of this is to allow you to recalculate observables without needing to recalculate electron distributions. 
