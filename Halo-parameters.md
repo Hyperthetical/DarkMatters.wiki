@@ -17,7 +17,7 @@ The label that will be applied to output files
 | 'einasto' | Einasto's profile | halo_index | &rho;(r) = &rho;<sub>s</sub> e<sup>(-2/&alpha;((r/r<sub>s</sub>)<sup>&alpha;</sup>-1)) |
 | 'cgnfw' | A cored gNFW profile | halo_index, halo_core_scale | &rho;(r) = &rho;<sub>s</sub>((r+r<sub>c</sub>)/r<sub>s</sub>)<sup>-&gamma;</sup>(1+r/r<sub>s</sub>)<sup>&gamma;-3</sup> |
 
-
+For information on using your own custom profiles see [Custom spatial profiles](https://github.com/Hyperthetical/DarkMatters/wiki/Custom-spatial-profiles).
 
 ### Required parameters
 All halo profiles require some information. halo_norm/halo_norm_relative and halo_scale are sufficient to define the whole profile. Otherwise you can supply only halo_mvir or halo_rvir, and halo_scale. 
