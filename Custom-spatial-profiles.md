@@ -18,7 +18,12 @@ In the `dark_matters/astro_cosmo/astrophysics.py` file there are three methods t
     else:
         return None
 
-Thus, we need only add a new case if we wish to add a new profile. Reuse the existing parameter names where possible (i.e. they have the same dimensions). 
+Thus, we need only add a new case if we wish to add a new profile. Reuse the existing parameter names where possible (i.e. they have the same dimensions). For example I can add in 
+    
+    elif mag_dict['profile'] == "my_profile":
+        return lambda x: mag_dict['mag_norm']*x/mag_dict['scale']*mag_dict['new_parameter']**mag_dict['index']
+
+to add a new profile called `my_profile` that has a new parameter creatively called `new_parameter`. Note that the variable `x` is radius in Mpc.
 
 # Adding required parameters
 In the file `dark_matters\config\mag_field_profiles.yaml` we see the following:
@@ -58,8 +63,8 @@ To this we add our new profile name and list its required parameters, i.e.
     - index
 
 # Adding parameter units 
-**If you didn't add added any new parameters then you don't need to do this step. **
-**You can also skip this if you don't want DarkMatters to do any unit conversions for you**
+**If you didn't add added any new parameters then you don't need to do this step.**
+**You can also skip this if you don't want DarkMatters to do any unit conversions for you.**
 
 In the file `dark_matters\config\quantities.yaml` we find all the dimensionful parameters categorised by their unit type. 
 
@@ -118,4 +123,4 @@ We can thus add any newly introduced parameters under the appropriate category. 
     - photon_density
     - new_parameter
 
-** Be careful: this will result in the input values being converted into DarkMatters own internal units, just skip adding parameters to `quantities.yaml` to avoid any unit conversions**
+**Be careful: this will result in the input values being converted into DarkMatters own internal units, just skip adding parameters to `quantities.yaml` to avoid any unit conversions**
