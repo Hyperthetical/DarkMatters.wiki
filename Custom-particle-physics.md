@@ -8,6 +8,6 @@ For custom models the file name is structured as follows: `partModel_AtProductio
 
 For instance, if I have a file called `dark_custard_AtProduction_positrons.dat` this corresponds to `partModel = dark_custard` and the file contains the positron yields from annihilation/decay. 
 
-Note that the code assumes the input files are for annihilation and uses half the specified WIMP mass to get the yields for decay from the same tables. 
+Note that the code assumes the input files are for annihilation and uses half the specified WIMP mass to get the yields for decay from the same tables. This can be disabled by setting the `decay_input` parameter in the `part_data` dictionary to `True`.
 
 
