@@ -19,7 +19,7 @@ This is a label for the WIMP annihilation/decay products model. It is used to ac
 | 'ww'     | W bosons  |
 | 'zz'     | Z bosons  |
 
-More details are discussed in [Particle yield spectra](https://github.com/Hyperthetical/DarkMatters/wiki/Particle-yield-spectra)
+For using custom models see [Custom particle physics](https://github.com/Hyperthetical/DarkMatters/wiki/Custom-particle-physics)
 
 ## em_model
 This signals to the code whether you want annihilation or decay. If unset, the code assumes annihilation. The two possible values are 'annihilation' and 'decay'.
