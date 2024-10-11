@@ -123,4 +123,6 @@ We can thus add any newly introduced parameters under the appropriate category. 
     - photon_density
     - new_parameter
 
-**Be careful: this will result in the input values being converted into DarkMatters own internal units, just skip adding parameters to `quantities.yaml` to avoid any unit conversions**
+**Be careful: this will result in the input values being converted into DarkMatters own internal units, just skip adding parameters to `quantities.yaml` to avoid any unit conversions** 
+
+If you need to add new quantity types you can make additions to the internal unit system by following the instructions here [Internal unit system](https://github.com/Hyperthetical/DarkMatters/wiki/Internal-unit-system)
